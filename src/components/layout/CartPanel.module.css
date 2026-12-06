@@ -1,0 +1,271 @@
+.panel {
+  position: fixed;
+  top: var(--header-h);
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 2 * var(--space-4)));
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+  transform: translateX(120%);
+  visibility: hidden;
+  transition:
+    transform 0.3s ease,
+    visibility 0.3s;
+}
+
+.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Cabecera fija: no se desplaza con el contenido */
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 var(--space-6);
+  padding: var(--space-6) 0 var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Libros + resumen + botones: es lo único que hace scroll */
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  overflow-y: auto;
+}
+
+.headerIcon {
+  width: 30px;
+  height: 30px;
+  color: var(--color-primary);
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.pill {
+  margin-left: auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  /* Naranja oscuro: el blanco sobre el naranja de marca no cumple AA en texto pequeño */
+  background: var(--color-primary-text);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-background-soft);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.close svg {
+  width: 22px;
+  height: 22px;
+}
+
+.empty {
+  margin: var(--space-4) 0;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bookTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.author {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.price {
+  margin-right: auto;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px 6px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--color-background-soft);
+}
+
+.stepper button:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.stepper svg {
+  width: 16px;
+  height: 16px;
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.remove:hover {
+  background: #fdecec;
+  color: #a01c22;
+}
+
+.remove svg {
+  width: 20px;
+  height: 20px;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-secondary);
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.total {
+  padding-top: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text) !important;
+}
+
+.total dd {
+  font-size: 1.4rem;
+}
+
+.checkout {
+  width: 100%;
+}
+
+.keepExploring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.keepExploring:hover {
+  text-decoration: underline;
+}
+
+.keepExploring svg {
+  width: 20px;
+  height: 20px;
+}
+
+.decoration {
+  align-self: flex-end;
+  width: 120px;
+  height: 120px;
+  margin-top: var(--space-2);
+  color: var(--color-background-soft);
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}

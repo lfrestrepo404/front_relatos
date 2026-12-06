@@ -1,3 +1,52 @@
+:root {
+  /* Marca */
+  --color-primary: #FB5012;
+  --color-primary-hover: #E9430A;
+  --color-primary-soft: #FFE3D8;
+  /* Naranja oscuro para TEXTO sobre fondos claros (contraste AA) */
+  --color-primary-text: #C2410C;
+
+  /* Fondos y superficies */
+  --color-background: #F4F2FF;
+  --color-background-soft: #EFEDFF;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #FCFBFF;
+
+  /* Texto */
+  --color-text: #11152B;
+  --color-text-secondary: #454966;
+  --color-text-muted: #777B91;
+
+  /* Bordes */
+  --color-border: #DADCEC;
+
+  /* Estados */
+  --color-success: #168A36;
+  --color-rating: #FFAA18;
+  --color-danger: #E5484D;
+
+  /* Formas */
+  --radius-card: 18px;
+  --radius-panel: 26px;
+  --radius-button: 14px;
+
+  /* Sombras */
+  --shadow-card: 0 8px 24px rgba(43, 40, 90, 0.08);
+  --shadow-panel: 0 12px 32px rgba(43, 40, 90, 0.1);
+
+  /* Tipografía */
+  --font-heading: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Espaciado */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+}
+
 *,
 *::before,
 *::after {
@@ -6,5 +55,41 @@
 
 body {
   margin: 0;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-primary-text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Accesibilidad: foco visible para navegación con teclado */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }

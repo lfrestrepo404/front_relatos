@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" fill="none">
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F26A10"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7B5BD6"/>
+      <stop offset="1" stop-color="#5B3FB0"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFE9CC"/>
+      <stop offset="1" stop-color="#FFF6E8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#2B285A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Libro morado (abajo) -->
+  <g filter="url(#shadow)">
+    <rect x="14" y="170" width="290" height="52" rx="8" fill="url(#purple)"/>
+    <rect x="30" y="180" width="274" height="32" fill="url(#paper)"/>
+    <path d="M30 188h274M30 196h274M30 204h274" stroke="#E8D3B0" stroke-width="1.500"/>
+    <rect x="14" y="170" width="290" height="10" rx="5" fill="#6A4BC4"/>
+    <rect x="14" y="212" width="290" height="10" rx="5" fill="#5B3FB0"/>
+  </g>
+
+  <!-- Libro naranja (arriba) -->
+  <g filter="url(#shadow)" transform="rotate(-2.500 160 140)">
+    <rect x="44" y="118" width="250" height="48" rx="8" fill="url(#orange)"/>
+    <rect x="60" y="128" width="234" height="28" fill="url(#paper)"/>
+    <path d="M60 135h234M60 142h234M60 149h234" stroke="#E8D3B0" stroke-width="1.500"/>
+    <rect x="44" y="118" width="250" height="10" rx="5" fill="#FF9A52"/>
+    <rect x="44" y="156" width="250" height="10" rx="5" fill="#F26A10"/>
+  </g>
+
+  <!-- Libro abierto (frente) -->
+  <g filter="url(#shadow)">
+    <path d="M200 252c40-14 92-14 132 8 40-22 92-22 132-8l-6 22c-40-10-90-8-126 10-36-18-86-20-126-10Z" fill="#5B3FB0"/>
+    <path d="M330 262C300 238 252 228 204 236l12 28c40-6 82 0 114 18Z" fill="url(#paper)"/>
+    <path d="M330 262c30-24 78-34 126-26l-12 28c-40-6-82 0-114 18Z" fill="url(#paper)"/>
+    <path d="M330 262v20" stroke="#E0C79F" stroke-width="2"/>
+    <path d="M222 246c30-4 62 2 90 16M222 256c30-4 58 2 84 14M438 246c-30-4-62 2-90 16M438 256c-30-4-58 2-84 14" stroke="#E8D3B0" stroke-width="1.500"/>
+    <!-- páginas que se levantan -->
+    <path d="M330 262c-8-26 8-52 44-62 14-4 30-4 40-2-24 6-40 20-46 38-4 12-10 20-38 26Z" fill="#FFF3E0" opacity="0.95"/>
+    <path d="M330 262c-2-20 10-40 34-52M340 258c0-14 8-28 26-38" stroke="#E8D3B0" stroke-width="1.500"/>
+  </g>
+</svg>

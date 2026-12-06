@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { EyeIcon, EyeOffIcon } from './Icons'
 import styles from './Input.module.css'
 
@@ -10,6 +11,7 @@ export const Input = ({
   className = '',
   ...rest
 }) => {
+  const { t } = useTranslation()
   const id = useId()
   const errorId = `${id}-error`
   const [visible, setVisible] = useState(false)
@@ -35,7 +37,9 @@ export const Input = ({
             type="button"
             className={styles.toggle}
             onClick={() => setVisible((v) => !v)}
-            aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            aria-label={
+              visible ? t('input.hidePassword') : t('input.showPassword')
+            }
             aria-pressed={visible}
           >
             {visible ? <EyeOffIcon /> : <EyeIcon />}

@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
 import { Logo } from '../components/common/Logo'
+import { LanguageSwitcher } from '../components/common/LanguageSwitcher'
 import { Input } from '../components/common/Input'
 import { Button } from '../components/common/Button'
 import {
@@ -18,12 +20,13 @@ import styles from './Login.module.css'
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const features = [
-  { icon: BookOpenIcon, label: 'Explora libros', tone: 'purple' },
-  { icon: HeartIcon, label: 'Crea tu biblioteca', tone: 'orange' },
-  { icon: UsersIcon, label: 'Sigue autores', tone: 'purple' },
+  { icon: BookOpenIcon, key: 'explore', tone: 'purple' },
+  { icon: HeartIcon, key: 'library', tone: 'orange' },
+  { icon: UsersIcon, key: 'authors', tone: 'purple' },
 ]
 
 export const Login = () => {
+  const { t } = useTranslation()
   const [form, setForm] = useState({ email: '', password: '' })
   const [errors, setErrors] = useState({})
   const [submitError, setSubmitError] = useState('')
@@ -40,15 +43,16 @@ export const Login = () => {
     setForm((prev) => ({ ...prev, [name]: value }))
   }
 
+  // Se guardan claves (no textos) para que el mensaje siga el idioma activo
   const validate = () => {
     const next = {}
     if (!form.email.trim()) {
-      next.email = 'Ingresa tu correo electrónico.'
+      next.email = 'login.errors.emailRequired'
     } else if (!EMAIL_REGEX.test(form.email)) {
-      next.email = 'El correo no tiene un formato válido.'
+      next.email = 'login.errors.emailInvalid'
     }
     if (!form.password) {
-      next.password = 'Ingresa tu contraseña.'
+      next.password = 'login.errors.passwordRequired'
     }
     return next
   }
@@ -65,7 +69,11 @@ export const Login = () => {
       await login(form)
       navigate(redirectTo, { replace: true })
     } catch (error) {
-      setSubmitError(error.message)
+      setSubmitError(
+        error.code === 'INVALID_CREDENTIALS'
+          ? 'login.errors.invalidCredentials'
+          : 'login.errors.generic',
+      )
       setSubmitting(false)
     }
   }
@@ -76,27 +84,25 @@ export const Login = () => {
 
       <header className={styles.header}>
         <Logo />
+        <LanguageSwitcher />
       </header>
 
       <main className={styles.layout}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <span className={styles.badge}>
             <BookOpenIcon />
-            Tu biblioteca digital
+            {t('login.badge')}
           </span>
           <h1 id="hero-title" className={styles.title}>
-            Descubre, lee y vive
-            <span className={styles.accent}> grandes historias.</span>
+            {t('login.titleStart')}
+            <span className={styles.accent}> {t('login.titleAccent')}</span>
           </h1>
-          <p className={styles.lead}>
-            Explora miles de libros, sigue a tus autores favoritos, construye
-            tu biblioteca personal y encuentra tu próximo gran relato.
-          </p>
+          <p className={styles.lead}>{t('login.lead')}</p>
           <ul className={styles.features}>
-            {features.map(({ icon: Icon, label, tone }) => (
-              <li key={label} className={styles.feature}>
+            {features.map(({ icon: Icon, key, tone }) => (
+              <li key={key} className={styles.feature}>
                 <Icon className={styles[tone]} />
-                {label}
+                {t(`login.features.${key}`)}
               </li>
             ))}
           </ul>
@@ -114,51 +120,54 @@ export const Login = () => {
               <BookOpenIcon />
             </div>
             <h2 id="login-title" className={styles.cardTitle}>
-              Inicia sesión
+              {t('login.cardTitle')}
             </h2>
-            <p className={styles.cardSubtitle}>
-              Accede a tu cuenta en Relatos de Papel
-            </p>
+            <p className={styles.cardSubtitle}>{t('login.cardSubtitle')}</p>
 
             <form className={styles.form} onSubmit={handleSubmit} noValidate>
               {submitError && (
                 <p className={styles.formError} role="alert">
-                  {submitError}
+                  {t(submitError)}
                 </p>
               )}
               <Input
-                label="Correo electrónico"
+                label={t('login.email.label')}
                 icon={MailIcon}
                 type="email"
                 name="email"
                 autoComplete="email"
-                placeholder="Tu correo electrónico"
+                placeholder={t('login.email.placeholder')}
                 value={form.email}
                 onChange={handleChange}
-                error={errors.email}
+                error={errors.email && t(errors.email)}
               />
               <Input
-                label="Contraseña"
+                label={t('login.password.label')}
                 icon={LockIcon}
                 type="password"
                 name="password"
                 autoComplete="current-password"
-                placeholder="Tu contraseña"
+                placeholder={t('login.password.placeholder')}
                 value={form.password}
                 onChange={handleChange}
-                error={errors.password}
+                error={errors.password && t(errors.password)}
               />
               <Link className={styles.forgot} to="/recuperar-contrasena">
-                ¿Olvidaste tu contraseña?
+                {t('login.forgot')}
               </Link>
-              <Button type="submit" icon={LoginIcon} disabled={submitting}>
-                {submitting ? 'Ingresando...' : 'Iniciar sesión'}
+              <Button
+                type="submit"
+                className={styles.submit}
+                icon={LoginIcon}
+                disabled={submitting}
+              >
+                {submitting ? t('login.submitting') : t('login.submit')}
               </Button>
             </form>
 
             <p className={styles.register}>
-              ¿No tienes una cuenta?{' '}
-              <Link to="/registro">Regístrate gratis</Link>
+              {t('login.noAccount')}{' '}
+              <Link to="/registro">{t('login.register')}</Link>
             </p>
           </div>
         </section>

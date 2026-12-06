@@ -27,7 +27,9 @@ export const login = async ({ email, password }) => {
       u.password === password,
   )
   if (!found) {
-    throw new Error('El correo o la contraseña no son válidos.')
+    const error = new Error('INVALID_CREDENTIALS')
+    error.code = 'INVALID_CREDENTIALS'
+    throw error
   }
   const session = toPublicUser(found)
   localStorage.setItem(SESSION_KEY, JSON.stringify(session))

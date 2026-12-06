@@ -1,0 +1,142 @@
+{
+  "common": {
+    "skipToContent": "Skip to content"
+  },
+  "language": {
+    "label": "Language",
+    "es": "Español",
+    "en": "English"
+  },
+  "login": {
+    "badge": "Your digital library",
+    "titleStart": "Discover, read and live",
+    "titleAccent": "great stories.",
+    "lead": "Explore thousands of books, follow your favorite authors, build your personal library and find your next great read.",
+    "features": {
+      "explore": "Explore books",
+      "library": "Build your library",
+      "authors": "Follow authors"
+    },
+    "cardTitle": "Sign in",
+    "cardSubtitle": "Access your Relatos de Papel account",
+    "email": { "label": "Email", "placeholder": "Your email" },
+    "password": { "label": "Password", "placeholder": "Your password" },
+    "forgot": "Forgot your password?",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "noAccount": "Don't have an account?",
+    "register": "Sign up for free",
+    "errors": {
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "The email format is not valid.",
+      "passwordRequired": "Enter your password.",
+      "invalidCredentials": "The email or password is not valid.",
+      "generic": "We could not sign you in. Please try again."
+    }
+  },
+  "input": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "explore": "Browse books",
+    "account": "My account",
+    "library": "My library",
+    "settings": "Settings",
+    "logout": "Sign out",
+    "checkout": "Checkout"
+  },
+  "header": {
+    "searchLabel": "Search books, authors or genres",
+    "searchPlaceholder": "Search books, authors or genres...",
+    "filters": "Filters",
+    "filtersActive_one": "Filters ({{count}} active)",
+    "filtersActive_other": "Filters ({{count}} active)",
+    "cartShow_one": "Show cart, {{count}} book",
+    "cartShow_other": "Show cart, {{count}} books",
+    "cartHide_one": "Hide cart, {{count}} book",
+    "cartHide_other": "Hide cart, {{count}} books"
+  },
+  "cart": {
+    "title": "My cart",
+    "count_one": "{{count}} book",
+    "count_other": "{{count}} books",
+    "empty": "You haven't added any books yet. Browse the catalog and add them with the cart button.",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "checkout": "Checkout",
+    "keepExploring": "Keep browsing",
+    "close": "Close cart",
+    "remove": "Remove {{title}} from the cart",
+    "decrease": "Remove one unit of {{title}}",
+    "increase": "Add one unit of {{title}}",
+    "units_one": "{{count}} unit",
+    "units_other": "{{count}} units"
+  },
+  "books": {
+    "format": { "physical": "Print", "digital": "Digital", "soldOut": "Sold out" },
+    "coverAlt": "Cover of {{title}}",
+    "rating": "Rated {{rating}} out of 5",
+    "ratingWithVotes": "Rated {{rating}} out of 5, {{votes}} ratings",
+    "add": "Add {{title}} to the cart",
+    "soldOutHint": "{{title}} is sold out",
+    "maxHint": "You already have all the available units of {{title}}"
+  },
+  "genres": {
+    "fantasy": "Fantasy",
+    "novel": "Novel",
+    "classic": "Classic",
+    "romance": "Romance",
+    "dystopia": "Dystopia"
+  },
+  "home": {
+    "featured": "Featured books",
+    "newest": "Discover new books",
+    "seeAll": "See all",
+    "loading": "Loading books...",
+    "loadError": "We could not load the catalog. Please try again.",
+    "carouselPrev": "Previous books",
+    "carouselNext": "Next books",
+    "carouselPosition": "Showing {{from}} to {{to}} of {{total}}",
+    "carouselSlide": "{{current}} of {{total}}"
+  },
+  "results": {
+    "title": "Results",
+    "titleWithQuery": "Results for “{{query}}”",
+    "count_one": "{{count}} book found",
+    "count_other": "{{count}} books found",
+    "empty": "We found no books matching your search or filters. Try other criteria or clear them.",
+    "clear": "Clear search and filters"
+  },
+  "filters": {
+    "title": "Filters",
+    "price": "Price (COP)",
+    "minPrice": "From",
+    "maxPrice": "To",
+    "rating": "Popularity (minimum rating)",
+    "anyRating": "Any",
+    "ratingOption": "{{value}} or more",
+    "year": "Release date (year)",
+    "fromYear": "From",
+    "toYear": "To",
+    "sort": "Sort by",
+    "sortOptions": {
+      "relevance": "Relevance",
+      "popularity": "Most popular",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low",
+      "newest": "Newest"
+    },
+    "apply": "Apply",
+    "clear": "Clear",
+    "errors": {
+      "price": "The minimum price cannot be higher than the maximum.",
+      "year": "The start year cannot be later than the end year."
+    }
+  },
+  "comingSoon": {
+    "text": "This section will be built in a later step."
+  }
+}

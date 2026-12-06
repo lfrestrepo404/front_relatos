@@ -1,0 +1,142 @@
+{
+  "common": {
+    "skipToContent": "Saltar al contenido"
+  },
+  "language": {
+    "label": "Idioma",
+    "es": "Español",
+    "en": "English"
+  },
+  "login": {
+    "badge": "Tu biblioteca digital",
+    "titleStart": "Descubre, lee y vive",
+    "titleAccent": "grandes historias.",
+    "lead": "Explora miles de libros, sigue a tus autores favoritos, construye tu biblioteca personal y encuentra tu próximo gran relato.",
+    "features": {
+      "explore": "Explora libros",
+      "library": "Crea tu biblioteca",
+      "authors": "Sigue autores"
+    },
+    "cardTitle": "Inicia sesión",
+    "cardSubtitle": "Accede a tu cuenta en Relatos de Papel",
+    "email": { "label": "Correo electrónico", "placeholder": "Tu correo electrónico" },
+    "password": { "label": "Contraseña", "placeholder": "Tu contraseña" },
+    "forgot": "¿Olvidaste tu contraseña?",
+    "submit": "Iniciar sesión",
+    "submitting": "Ingresando...",
+    "noAccount": "¿No tienes una cuenta?",
+    "register": "Regístrate gratis",
+    "errors": {
+      "emailRequired": "Ingresa tu correo electrónico.",
+      "emailInvalid": "El correo no tiene un formato válido.",
+      "passwordRequired": "Ingresa tu contraseña.",
+      "invalidCredentials": "El correo o la contraseña no son válidos.",
+      "generic": "No pudimos iniciar sesión. Inténtalo de nuevo."
+    }
+  },
+  "input": {
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña"
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "home": "Inicio",
+    "explore": "Explorar libros",
+    "account": "Mi cuenta",
+    "library": "Mi biblioteca",
+    "settings": "Configuración",
+    "logout": "Cerrar sesión",
+    "checkout": "Finalizar compra"
+  },
+  "header": {
+    "searchLabel": "Buscar libros, autores o géneros",
+    "searchPlaceholder": "Buscar libros, autores o géneros...",
+    "filters": "Filtros",
+    "filtersActive_one": "Filtros ({{count}} activo)",
+    "filtersActive_other": "Filtros ({{count}} activos)",
+    "cartShow_one": "Mostrar carrito, {{count}} libro",
+    "cartShow_other": "Mostrar carrito, {{count}} libros",
+    "cartHide_one": "Ocultar carrito, {{count}} libro",
+    "cartHide_other": "Ocultar carrito, {{count}} libros"
+  },
+  "cart": {
+    "title": "Mi carrito",
+    "count_one": "{{count}} libro",
+    "count_other": "{{count}} libros",
+    "empty": "Aún no has agregado libros. Explora el catálogo y agrégalos con el botón del carrito.",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "checkout": "Finalizar compra",
+    "keepExploring": "Seguir explorando",
+    "close": "Cerrar carrito",
+    "remove": "Eliminar {{title}} del carrito",
+    "decrease": "Quitar una unidad de {{title}}",
+    "increase": "Agregar una unidad de {{title}}",
+    "units_one": "{{count}} unidad",
+    "units_other": "{{count}} unidades"
+  },
+  "books": {
+    "format": { "physical": "Físico", "digital": "Digital", "soldOut": "Agotado" },
+    "coverAlt": "Portada de {{title}}",
+    "rating": "Valoración {{rating}} de 5",
+    "ratingWithVotes": "Valoración {{rating}} de 5, {{votes}} valoraciones",
+    "add": "Agregar {{title}} al carrito",
+    "soldOutHint": "{{title}} está agotado",
+    "maxHint": "Ya tienes todas las unidades disponibles de {{title}}"
+  },
+  "genres": {
+    "fantasy": "Fantasía",
+    "novel": "Novela",
+    "classic": "Clásico",
+    "romance": "Romance",
+    "dystopia": "Distopía"
+  },
+  "home": {
+    "featured": "Libros destacados",
+    "newest": "Descubre nuevos libros",
+    "seeAll": "Ver todos",
+    "loading": "Cargando libros...",
+    "loadError": "No pudimos cargar el catálogo. Inténtalo de nuevo.",
+    "carouselPrev": "Libros anteriores",
+    "carouselNext": "Libros siguientes",
+    "carouselPosition": "Mostrando {{from}} a {{to}} de {{total}}",
+    "carouselSlide": "{{current}} de {{total}}"
+  },
+  "results": {
+    "title": "Resultados",
+    "titleWithQuery": "Resultados para “{{query}}”",
+    "count_one": "{{count}} libro encontrado",
+    "count_other": "{{count}} libros encontrados",
+    "empty": "No encontramos libros que coincidan con tu búsqueda o tus filtros. Prueba con otros criterios o límpialos.",
+    "clear": "Limpiar búsqueda y filtros"
+  },
+  "filters": {
+    "title": "Filtros",
+    "price": "Precio (COP)",
+    "minPrice": "Desde",
+    "maxPrice": "Hasta",
+    "rating": "Popularidad (valoración mínima)",
+    "anyRating": "Cualquiera",
+    "ratingOption": "{{value}} o más",
+    "year": "Fecha de lanzamiento (año)",
+    "fromYear": "Desde",
+    "toYear": "Hasta",
+    "sort": "Ordenar por",
+    "sortOptions": {
+      "relevance": "Relevancia",
+      "popularity": "Más populares",
+      "priceAsc": "Precio: menor a mayor",
+      "priceDesc": "Precio: mayor a menor",
+      "newest": "Más recientes"
+    },
+    "apply": "Aplicar",
+    "clear": "Limpiar",
+    "errors": {
+      "price": "El precio mínimo no puede ser mayor que el máximo.",
+      "year": "El año inicial no puede ser mayor que el final."
+    }
+  },
+  "comingSoon": {
+    "text": "Esta sección se construirá en un próximo paso."
+  }
+}

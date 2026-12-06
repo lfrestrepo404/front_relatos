@@ -1,0 +1,17 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.star {
+  width: 18px;
+  height: 18px;
+  color: var(--color-rating);
+}
+
+.count {
+  color: var(--color-text-secondary);
+}

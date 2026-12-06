@@ -65,6 +65,119 @@ export const EyeOffIcon = (props) => (
 export const LoginIcon = (props) => (
   <svg {...base} {...props}>
     <path d="M14 4.5h4.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H14" />
-    <path d="M4 12h10M10.5 8l3.500 4-3.500 4" />
+    <path d="M4 12h10M10.5 8l3.5 4-3.5 4" />
+  </svg>
+)
+
+export const HomeIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M4 11.5 12 4.5l8 7" />
+    <path d="M6 10v9.5h4.5v-5h3v5H18V10" />
+  </svg>
+)
+
+export const UserIcon = (props) => (
+  <svg {...base} {...props}>
+    <circle cx="12" cy="8" r="3.6" />
+    <path d="M5 20c.6-3.8 3.4-6 7-6s6.4 2.2 7 6" />
+  </svg>
+)
+
+export const LibraryIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M3.5 5h3.5v14H3.5zM9 5h3.5v14H9z" />
+    <path d="m14.6 6.4 3.3-.9 3 12.6-3.3.9z" />
+  </svg>
+)
+
+export const SettingsIcon = (props) => (
+  <svg {...base} {...props}>
+    <circle cx="12" cy="12" r="3.2" />
+    <path d="M19.4 13.5a7.7 7.7 0 0 0 0-3l1.9-1.5-2-3.4-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.3-.9-2 3.4 1.9 1.5a7.7 7.7 0 0 0 0 3l-1.9 1.5 2 3.4 2.3-.9c.8.7 1.7 1.2 2.6 1.5l.4 2.5h4l.4-2.5c1-.3 1.8-.8 2.6-1.5l2.3.9 2-3.4Z" />
+  </svg>
+)
+
+export const LogoutIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M10 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h4" />
+    <path d="m14.5 8 4 4-4 4M18.5 12h-9" />
+  </svg>
+)
+
+export const SearchIcon = (props) => (
+  <svg {...base} {...props}>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="m16 16 4.5 4.5" />
+  </svg>
+)
+
+export const FiltersIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+    <circle cx="15" cy="7" r="2" />
+    <circle cx="9" cy="17" r="2" />
+  </svg>
+)
+
+export const CartIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M3 4h2.4l2.1 10.5h9.8L19 7.5H6.6" />
+    <circle cx="10" cy="19" r="1.3" />
+    <circle cx="17" cy="19" r="1.3" />
+  </svg>
+)
+
+export const TrashIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M4.5 7h15M9.5 7V4.5h5V7" />
+    <path d="m6.5 7 .8 12.5h9.4L17.5 7M10 11v5M14 11v5" />
+  </svg>
+)
+
+export const PlusIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+)
+
+export const MinusIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M5 12h14" />
+  </svg>
+)
+
+export const StarIcon = (props) => (
+  <svg {...base} fill="currentColor" stroke="none" {...props}>
+    <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8Z" />
+  </svg>
+)
+
+export const ArrowRightIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+)
+
+export const ChevronDownIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+)
+
+export const CloseIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+)
+
+export const ChevronLeftIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="m15 6-6 6 6 6" />
+  </svg>
+)
+
+export const ChevronRightIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="m9 6 6 6-6 6" />
   </svg>
 )

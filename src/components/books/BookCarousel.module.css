@@ -1,0 +1,77 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.arrow svg {
+  width: 22px;
+  height: 22px;
+}
+
+.arrow:hover:not(:disabled) {
+  background: var(--color-primary-text);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.arrow:disabled {
+  color: var(--color-text-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Sin scroll: solo se ve la ventana; el padding deja ver las sombras */
+.viewport {
+  margin: -8px -6px -20px;
+  padding: 8px 6px 20px;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .arrow {
+    transition: none;
+  }
+}

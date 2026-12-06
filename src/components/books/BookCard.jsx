@@ -1,0 +1,41 @@
+import { useTranslation } from 'react-i18next'
+import { BookCover } from './BookCover'
+import { Rating } from './Rating'
+import { AddToCartButton } from './AddToCartButton'
+import { useFormatters } from '../../hooks/useFormatters'
+import styles from './BookCard.module.css'
+
+// Tarjeta grande: libros destacados y resultados de búsqueda
+export const BookCard = ({ book }) => {
+  const { t } = useTranslation()
+  const fmt = useFormatters()
+  const soldOut = book.stock === 0
+
+  let badge = t('books.format.physical')
+  if (soldOut) badge = t('books.format.soldOut')
+  else if (book.format === 'digital') badge = t('books.format.digital')
+
+  return (
+    <article className={styles.card}>
+      <div className={styles.coverWrap}>
+        <BookCover book={book} size="lg" />
+        <span className={`${styles.badge} ${soldOut ? styles.soldOut : ''}`}>
+          {badge}
+        </span>
+      </div>
+      <div className={styles.body}>
+        <h3 className={styles.title}>{book.title}</h3>
+        <p className={styles.meta}>
+          {book.author}
+          <span aria-hidden="true"> · </span>
+          {t(`genres.${book.genre}`)}
+        </p>
+        <Rating value={book.rating} count={book.reviewsCount} />
+        <div className={styles.footer}>
+          <span className={styles.price}>{fmt.price(book.price)}</span>
+          <AddToCartButton book={book} />
+        </div>
+      </div>
+    </article>
+  )
+}

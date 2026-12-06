@@ -1,7 +1,89 @@
-.page {
+.section {
+  margin-bottom: var(--space-8);
+}
+
+.heading {
+  margin-bottom: var(--space-4);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.seeAll {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-right: var(--space-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.seeAll:hover {
+  text-decoration: underline;
+}
+
+.seeAll svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Destacados: 4 tarjetas de 24% del ancho; el 4% restante se reparte
+   como espacio entre ellas */
+.featuredWrap {
+  container-type: inline-size;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: repeat(4, 24%);
+  justify-content: space-between;
+  row-gap: var(--space-6);
+}
+
+@container (max-width: 860px) {
+  .featured {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-6);
+  }
+}
+
+@container (max-width: 460px) {
+  .featured {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Resultados de búsqueda y filtros */
+.resultsHeader {
   display: flex;
-  flex-direction: column;
   align-items: flex-start;
+  justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+
+.resultsHeader .heading {
+  margin-bottom: var(--space-1);
+}
+
+.resultsHeader > :last-child {
+  min-height: 46px;
+  padding: 0 var(--space-4);
+  font-size: 1rem;
+}
+
+.count {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-6);
+}
+
+.status,
+.empty {
+  padding: var(--space-8) 0;
+  color: var(--color-text-secondary);
 }

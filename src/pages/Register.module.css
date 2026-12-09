@@ -1,0 +1,46 @@
+/* Extiende los estilos de Login.module.css (mismo look & feel) */
+
+/* La tarjeta es más alta que la del login: se compacta un poco */
+.form {
+  --input-h: 44px;
+  gap: var(--space-3);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* ---------- Cuenta creada ---------- */
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+}
+
+.successIcon {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: #e3f6ea;
+  color: #1c7a43;
+}
+
+.successIcon svg {
+  width: 34px;
+  height: 34px;
+}
+
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

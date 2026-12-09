@@ -34,6 +34,52 @@
       "generic": "We could not sign you in. Please try again."
     }
   },
+  "register": {
+    "badge": "Join the community",
+    "titleStart": "Create your account and start",
+    "titleAccent": "reading today.",
+    "lead": "Buy physical and digital books, track your orders and access your digital library from anywhere.",
+    "features": {
+      "buy": "Easy shopping",
+      "orders": "Track your orders",
+      "library": "Digital library"
+    },
+    "cardTitle": "Create your account",
+    "cardSubtitle": "It's free and takes less than a minute",
+    "optional": "(optional)",
+    "firstName": { "label": "First name", "placeholder": "Your first name" },
+    "lastName": { "label": "Last name", "placeholder": "Your last name" },
+    "email": { "label": "Email", "placeholder": "Your email" },
+    "password": {
+      "label": "Password",
+      "placeholder": "Create a password",
+      "hint": "At least 8 characters, with an uppercase letter, a lowercase letter and a number."
+    },
+    "phone": { "label": "Phone", "placeholder": "e.g. 3001234567" },
+    "country": { "label": "Country", "placeholder": "Your country" },
+    "city": { "label": "City", "placeholder": "Your city" },
+    "submit": "Create account",
+    "submitting": "Creating account...",
+    "haveAccount": "Already have an account?",
+    "login": "Sign in",
+    "errors": {
+      "firstNameRequired": "Enter your first name.",
+      "lastNameRequired": "Enter your last name.",
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "The email format is not valid.",
+      "passwordRequired": "Create a password.",
+      "passwordWeak": "The password must have at least 8 characters, with an uppercase letter, a lowercase letter and a number.",
+      "phoneInvalid": "The phone number format is not valid.",
+      "form": "Check the highlighted fields to continue.",
+      "emailTaken": "This email is already registered. Sign in or recover your password.",
+      "generic": "We could not create the account. Please try again."
+    },
+    "success": {
+      "title": "Account created!",
+      "message": "We sent a confirmation to {{email}}. You can now sign in.",
+      "action": "Go to sign in"
+    }
+  },
   "input": {
     "showPassword": "Show password",
     "hidePassword": "Hide password"
@@ -82,7 +128,39 @@
     "ratingWithVotes": "Rated {{rating}} out of 5, {{votes}} ratings",
     "add": "Add {{title}} to the cart",
     "soldOutHint": "{{title}} is sold out",
-    "maxHint": "You already have all the available units of {{title}}"
+    "maxHint": "You already have all the available units of {{title}}",
+    "viewDetail": "View details of {{title}}",
+    "detail": {
+      "back": "Back",
+      "loading": "Loading book...",
+      "notFoundTitle": "We could not find this book",
+      "notFoundText": "It may no longer be available, or the link is incorrect.",
+      "goHome": "Go to home",
+      "byAuthor": "by {{author}}",
+      "about": "About this book",
+      "addToCart": "Add to cart",
+      "soldOut": "Sold out",
+      "maxReached": "You already have all the units",
+      "inCart_one": "You have {{count}} unit in your cart",
+      "inCart_other": "You have {{count}} units in your cart",
+      "specs": {
+        "title": "Book details",
+        "author": "Author",
+        "genre": "Genre",
+        "format": "Format",
+        "releaseDate": "Release date",
+        "availability": "Availability"
+      },
+      "availability": {
+        "inStock_one": "{{count}} unit available",
+        "inStock_other": "{{count}} units available",
+        "lastUnits_one": "Last unit!",
+        "lastUnits_other": "Last {{count}} units!",
+        "digital": "Instant access after payment is approved",
+        "soldOut": "Sold out for now"
+      },
+      "related": "You may also like"
+    }
   },
   "genres": {
     "fantasy": "Fantasy",

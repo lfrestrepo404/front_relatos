@@ -34,6 +34,52 @@
       "generic": "No pudimos iniciar sesión. Inténtalo de nuevo."
     }
   },
+  "register": {
+    "badge": "Únete a la comunidad",
+    "titleStart": "Crea tu cuenta y empieza a",
+    "titleAccent": "leer hoy.",
+    "lead": "Compra libros físicos y digitales, sigue el estado de tus pedidos y accede a tu biblioteca digital desde cualquier lugar.",
+    "features": {
+      "buy": "Compra fácil",
+      "orders": "Sigue tus pedidos",
+      "library": "Biblioteca digital"
+    },
+    "cardTitle": "Crea tu cuenta",
+    "cardSubtitle": "Es gratis y toma menos de un minuto",
+    "optional": "(opcional)",
+    "firstName": { "label": "Nombres", "placeholder": "Tus nombres" },
+    "lastName": { "label": "Apellidos", "placeholder": "Tus apellidos" },
+    "email": { "label": "Correo electrónico", "placeholder": "Tu correo electrónico" },
+    "password": {
+      "label": "Contraseña",
+      "placeholder": "Crea una contraseña",
+      "hint": "Mínimo 8 caracteres, con mayúscula, minúscula y número."
+    },
+    "phone": { "label": "Teléfono", "placeholder": "Ej. 3001234567" },
+    "country": { "label": "País", "placeholder": "Tu país" },
+    "city": { "label": "Ciudad", "placeholder": "Tu ciudad" },
+    "submit": "Crear cuenta",
+    "submitting": "Creando cuenta...",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "login": "Inicia sesión",
+    "errors": {
+      "firstNameRequired": "Ingresa tus nombres.",
+      "lastNameRequired": "Ingresa tus apellidos.",
+      "emailRequired": "Ingresa tu correo electrónico.",
+      "emailInvalid": "El correo no tiene un formato válido.",
+      "passwordRequired": "Crea una contraseña.",
+      "passwordWeak": "La contraseña debe tener mínimo 8 caracteres, con mayúscula, minúscula y número.",
+      "phoneInvalid": "El teléfono no tiene un formato válido.",
+      "form": "Revisa los campos marcados para continuar.",
+      "emailTaken": "Este correo ya está registrado. Inicia sesión o recupera tu contraseña.",
+      "generic": "No fue posible crear la cuenta. Inténtalo de nuevo."
+    },
+    "success": {
+      "title": "¡Cuenta creada!",
+      "message": "Te enviamos una confirmación a {{email}}. Ya puedes iniciar sesión.",
+      "action": "Ir a iniciar sesión"
+    }
+  },
   "input": {
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña"
@@ -82,7 +128,39 @@
     "ratingWithVotes": "Valoración {{rating}} de 5, {{votes}} valoraciones",
     "add": "Agregar {{title}} al carrito",
     "soldOutHint": "{{title}} está agotado",
-    "maxHint": "Ya tienes todas las unidades disponibles de {{title}}"
+    "maxHint": "Ya tienes todas las unidades disponibles de {{title}}",
+    "viewDetail": "Ver detalle de {{title}}",
+    "detail": {
+      "back": "Volver",
+      "loading": "Cargando libro...",
+      "notFoundTitle": "No encontramos este libro",
+      "notFoundText": "Puede que ya no esté disponible o que el enlace sea incorrecto.",
+      "goHome": "Ir al inicio",
+      "byAuthor": "por {{author}}",
+      "about": "Sobre este libro",
+      "addToCart": "Agregar al carrito",
+      "soldOut": "Agotado",
+      "maxReached": "Ya tienes todas las unidades",
+      "inCart_one": "Tienes {{count}} unidad en tu carrito",
+      "inCart_other": "Tienes {{count}} unidades en tu carrito",
+      "specs": {
+        "title": "Ficha del libro",
+        "author": "Autor",
+        "genre": "Género",
+        "format": "Formato",
+        "releaseDate": "Fecha de lanzamiento",
+        "availability": "Disponibilidad"
+      },
+      "availability": {
+        "inStock_one": "{{count}} unidad disponible",
+        "inStock_other": "{{count}} unidades disponibles",
+        "lastUnits_one": "¡Última unidad!",
+        "lastUnits_other": "¡Últimas {{count}} unidades!",
+        "digital": "Acceso inmediato tras el pago aprobado",
+        "soldOut": "Agotado por ahora"
+      },
+      "related": "También te puede gustar"
+    }
   },
   "genres": {
     "fantasy": "Fantasía",

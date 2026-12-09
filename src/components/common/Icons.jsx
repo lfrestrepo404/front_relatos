@@ -222,3 +222,24 @@ export const ChevronRightIcon = (props) => (
     <path d="m9 6 6 6-6 6" />
   </svg>
 )
+
+export const DashboardIcon = (props) => (
+  <svg {...base} {...props}>
+    <rect x="3.5" y="3.5" width="7" height="8" rx="1.5" />
+    <rect x="13.5" y="3.5" width="7" height="5" rx="1.5" />
+    <rect x="13.5" y="11.5" width="7" height="9" rx="1.5" />
+    <rect x="3.5" y="14.5" width="7" height="6" rx="1.5" />
+  </svg>
+)
+
+export const ChartIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M4 20V10M10 20V4M16 20v-7M21 20H3" />
+  </svg>
+)
+
+export const BoxIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M3.5 7.5h17v12h-17zM3.5 7.5 6 4h12l2.5 3.5M10 12h4" />
+  </svg>
+)

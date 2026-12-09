@@ -4,12 +4,14 @@ import { SearchIcon, CartIcon } from '../common/Icons'
 import { LanguageSwitcher } from '../common/LanguageSwitcher'
 import { UserMenu } from './UserMenu'
 import { useCart } from '../../hooks/useCart'
+import { useAuth } from '../../hooks/useAuth'
 import { useBookCriteria } from '../../hooks/useBookCriteria'
 import styles from './Header.module.css'
 
 export const Header = ({ cartOpen, onToggleCart }) => {
   const { t } = useTranslation()
   const { count } = useCart()
+  const isAdmin = useAuth().role === 'admin'
   const { criteria, apply } = useBookCriteria()
 
   // El campo de búsqueda sigue a la URL (p. ej. al limpiar la búsqueda)
@@ -27,6 +29,9 @@ export const Header = ({ cartOpen, onToggleCart }) => {
 
   return (
     <header className={styles.header}>
+      {isAdmin ? (
+        <div className={styles.spacer} />
+      ) : (
       <form
         className={styles.search}
         onSubmit={handleSubmit}
@@ -46,9 +51,11 @@ export const Header = ({ cartOpen, onToggleCart }) => {
           onChange={(event) => setQuery(event.target.value)}
         />
       </form>
+      )}
 
       <LanguageSwitcher className={styles.language} />
 
+      {!isAdmin && (
       <button
         type="button"
         className={styles.cartButton}
@@ -62,6 +69,7 @@ export const Header = ({ cartOpen, onToggleCart }) => {
         <CartIcon />
         {count > 0 && <span className={styles.badge}>{count}</span>}
       </button>
+      )}
 
       <UserMenu />
     </header>

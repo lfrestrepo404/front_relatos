@@ -8,11 +8,15 @@ import {
   PackageIcon,
   SettingsIcon,
   LogoutIcon,
+  DashboardIcon,
+  ChartIcon,
+  BoxIcon,
+  UsersIcon,
 } from '../common/Icons'
 import { useAuth } from '../../hooks/useAuth'
 import styles from './Sidebar.module.css'
 
-const links = [
+const clientLinks = [
   { to: '/', key: 'home', icon: HomeIcon, end: true },
   { to: '/biblioteca', key: 'library', icon: LibraryIcon },
   { to: '/pedidos', key: 'orders', icon: PackageIcon },
@@ -20,9 +24,21 @@ const links = [
   { to: '/configuracion', key: 'settings', icon: SettingsIcon },
 ]
 
+const adminLinks = [
+  { to: '/admin', key: 'adminDashboard', icon: DashboardIcon, end: true },
+  { to: '/admin/catalogo', key: 'adminCatalog', icon: LibraryIcon },
+  { to: '/admin/inventario', key: 'adminInventory', icon: BoxIcon },
+  { to: '/admin/pedidos', key: 'adminOrders', icon: PackageIcon },
+  { to: '/admin/usuarios', key: 'adminUsers', icon: UsersIcon },
+  { to: '/admin/reportes', key: 'adminReports', icon: ChartIcon },
+  { to: '/perfil', key: 'account', icon: UserIcon },
+  { to: '/configuracion', key: 'settings', icon: SettingsIcon },
+]
+
 export const Sidebar = () => {
   const { t } = useTranslation()
-  const { logout } = useAuth()
+  const { logout, role } = useAuth()
+  const links = role === 'admin' ? adminLinks : clientLinks
 
   return (
     <aside className={styles.sidebar}>

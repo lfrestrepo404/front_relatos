@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useAuth } from '../../hooks/useAuth'
 import { Sidebar } from './Sidebar'
 import { Header } from './Header'
 import { CartPanel } from './CartPanel'
@@ -9,6 +10,7 @@ import styles from './DashboardLayout.module.css'
 export const DashboardLayout = () => {
   const { t } = useTranslation()
   const [cartOpen, setCartOpen] = useState(false)
+  const isAdmin = useAuth().role === 'admin'
 
   // Escape cierra el carrito
   useEffect(() => {
@@ -33,7 +35,7 @@ export const DashboardLayout = () => {
           <Outlet />
         </main>
       </div>
-      <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />
+      {!isAdmin && <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />}
       {cartOpen && (
         <div
           className={styles.overlay}

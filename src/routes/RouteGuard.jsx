@@ -17,3 +17,15 @@ export const PublicOnlyRoute = () => {
   const { isAuthenticated } = useAuth()
   return isAuthenticated ? <Navigate to="/" replace /> : <Outlet />
 }
+
+// Rol requerido: 'admin' solo entra al panel; el cliente nunca ve /admin (RF-03)
+export const AdminOnly = () => {
+  const { role } = useAuth()
+  return role === 'admin' ? <Outlet /> : <Navigate to="/" replace />
+}
+
+// Zona de cliente: el administrador usa su propio panel
+export const ClientOnly = () => {
+  const { role } = useAuth()
+  return role === 'admin' ? <Navigate to="/admin" replace /> : <Outlet />
+}

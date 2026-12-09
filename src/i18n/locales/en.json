@@ -116,7 +116,13 @@
     "settings": "Settings",
     "logout": "Sign out",
     "checkout": "Checkout",
-    "orders": "My orders"
+    "orders": "My orders",
+    "adminDashboard": "Dashboard",
+    "adminCatalog": "Catalog",
+    "adminInventory": "Inventory",
+    "adminOrders": "Orders",
+    "adminUsers": "Users",
+    "adminReports": "Reports"
   },
   "header": {
     "searchLabel": "Search books, authors or genres",
@@ -464,5 +470,71 @@
     "products_one": "{{count}} item",
     "products_other": "{{count}} items",
     "viewDetail": "View details"
+  },
+  "admin": {
+    "loading": "Loading the dashboard...",
+    "error": "We could not load the dashboard. Please try again.",
+    "dashboard": {
+      "title": "Admin dashboard",
+      "welcome": "Hi, {{name}}. Here is the store summary.",
+      "summary": "Summary"
+    },
+    "stats": {
+      "revenue": "Sales in period",
+      "orders": "Orders",
+      "attention": "Orders to handle",
+      "attentionHint": "{{cancel}} cancellations · {{ship}} to ship",
+      "outOfStock": "Out-of-stock books",
+      "average": "Average order",
+      "lowStock_one": "{{count}} running low",
+      "lowStock_other": "{{count}} running low",
+      "customersLabel": "Registered customers",
+      "vsPrevious": "vs. previous period"
+    },
+    "sales": {
+      "title": "Sales in the last {{count}} days",
+      "chartLabel": "Sales per day",
+      "orders_one": "{{count}} order",
+      "orders_other": "{{count}} orders",
+      "day": "Day",
+      "total": "Sales"
+    },
+    "stock": {
+      "title": "Inventory to review",
+      "ok": "All inventory levels are healthy.",
+      "out": "Out of stock",
+      "units_one": "{{count}} unit",
+      "units_other": "{{count}} units",
+      "threshold": "Flagged when {{count}} units or fewer are left.",
+      "manage": "Manage inventory"
+    },
+    "recent": {
+      "title": "Recent orders",
+      "all": "View all",
+      "empty": "There are no orders yet.",
+      "order": "Order",
+      "customer": "Customer",
+      "date": "Date",
+      "status": "Status",
+      "total": "Total"
+    },
+    "range": {
+      "label": "Period",
+      "days": "{{count}} days"
+    },
+    "top": {
+      "title": "Best-selling books",
+      "units_one": "{{count}} unit",
+      "units_other": "{{count}} units"
+    },
+    "genre": {
+      "title": "Sales by genre"
+    },
+    "format": {
+      "title": "Sales by format"
+    },
+    "status": {
+      "title": "Orders by status"
+    }
   }
 }

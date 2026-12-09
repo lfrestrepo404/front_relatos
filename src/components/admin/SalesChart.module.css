@@ -1,0 +1,84 @@
+.figure {
+  margin: 0;
+}
+
+.plot {
+  display: grid;
+  gap: var(--space-4);
+  height: 220px;
+}
+
+.col {
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bar {
+  width: min(100%, 36px);
+  border-radius: 6px 6px 0 0;
+  background: var(--color-primary);
+  transition: opacity 0.15s;
+}
+
+.col:hover .bar {
+  opacity: 0.85;
+}
+
+.label {
+  min-height: 1.3em;
+  line-height: 1.3;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  text-transform: capitalize;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: 100%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 10px;
+  background: var(--color-text);
+  color: #fff;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 600px) {
+  .plot {
+    gap: var(--space-2);
+  }
+}
+
+.dense {
+  gap: 3px;
+}
+
+.dense .bar {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+}
+
+.dense .col {
+  gap: var(--space-1);
+}

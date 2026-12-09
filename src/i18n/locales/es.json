@@ -116,7 +116,13 @@
     "settings": "Configuración",
     "logout": "Cerrar sesión",
     "checkout": "Finalizar compra",
-    "orders": "Mis pedidos"
+    "orders": "Mis pedidos",
+    "adminDashboard": "Panel",
+    "adminCatalog": "Catálogo",
+    "adminInventory": "Inventario",
+    "adminOrders": "Pedidos",
+    "adminUsers": "Usuarios",
+    "adminReports": "Reportes"
   },
   "header": {
     "searchLabel": "Buscar libros, autores o géneros",
@@ -464,5 +470,71 @@
     "products_one": "{{count}} producto",
     "products_other": "{{count}} productos",
     "viewDetail": "Ver detalle"
+  },
+  "admin": {
+    "loading": "Cargando el panel...",
+    "error": "No pudimos cargar el panel. Inténtalo de nuevo.",
+    "dashboard": {
+      "title": "Panel de administración",
+      "welcome": "Hola, {{name}}. Este es el resumen de la tienda.",
+      "summary": "Resumen"
+    },
+    "stats": {
+      "revenue": "Ventas del periodo",
+      "orders": "Pedidos",
+      "attention": "Pedidos por atender",
+      "attentionHint": "{{cancel}} cancelaciones · {{ship}} por enviar",
+      "outOfStock": "Libros agotados",
+      "average": "Ticket promedio",
+      "lowStock_one": "{{count}} con pocas unidades",
+      "lowStock_other": "{{count}} con pocas unidades",
+      "customersLabel": "Clientes registrados",
+      "vsPrevious": "vs. periodo anterior"
+    },
+    "sales": {
+      "title": "Ventas de los últimos {{count}} días",
+      "chartLabel": "Ventas por día",
+      "orders_one": "{{count}} pedido",
+      "orders_other": "{{count}} pedidos",
+      "day": "Día",
+      "total": "Ventas"
+    },
+    "stock": {
+      "title": "Inventario por revisar",
+      "ok": "Todo el inventario está en buen nivel.",
+      "out": "Agotado",
+      "units_one": "{{count}} unidad",
+      "units_other": "{{count}} unidades",
+      "threshold": "Se avisa cuando quedan {{count}} unidades o menos.",
+      "manage": "Gestionar inventario"
+    },
+    "recent": {
+      "title": "Pedidos recientes",
+      "all": "Ver todos",
+      "empty": "Aún no hay pedidos.",
+      "order": "Pedido",
+      "customer": "Cliente",
+      "date": "Fecha",
+      "status": "Estado",
+      "total": "Total"
+    },
+    "range": {
+      "label": "Periodo",
+      "days": "{{count}} días"
+    },
+    "top": {
+      "title": "Libros más vendidos",
+      "units_one": "{{count}} unidad",
+      "units_other": "{{count}} unidades"
+    },
+    "genre": {
+      "title": "Ventas por género"
+    },
+    "format": {
+      "title": "Ventas por formato"
+    },
+    "status": {
+      "title": "Pedidos por estado"
+    }
   }
 }

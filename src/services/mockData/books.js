@@ -2,6 +2,12 @@ import harryPotter from '../../assets/images/harry-potterc.webp'
 import cienAnos from '../../assets/images/cienañosdesoledad.jpg'
 import juegoDeTronos from '../../assets/images/juego-de-tronos-cancion-de-hielo-y-fuego-1.jpg'
 import hobbit from '../../assets/images/hobbit.webp'
+import elPrincipito from '../../assets/images/el-principito.jpg'
+import elNombreDelViento from '../../assets/images/el-nombre-del-viento.jpg'
+import orgulloYPrejuicio from '../../assets/images/orgullo-y-prejuicio.jpg'
+import novecientosOchentaYCuatro from '../../assets/images/1984.jpg'
+import crimenYCastigo from '../../assets/images/crimen-y-castigo.jpg'
+import rayuela from '../../assets/images/rayuela.jpg'
 
 // Catálogo de prueba (SOLO mock). Precios en COP.
 // genre: clave traducible (ver i18n/locales). description: { es, en }.
@@ -61,6 +67,7 @@ export const seedBooks = [
       en: 'A pilot stranded in the desert meets a little prince who comes from another planet.',
     },
     cover: { from: '#2c5db0', to: '#183a7a', ink: '#ffe28a' },
+    image: elPrincipito,
   },
   {
     id: 4,
@@ -96,6 +103,7 @@ export const seedBooks = [
       en: 'Kvothe, an innkeeper with a legendary past, tells the true story of his life.',
     },
     cover: { from: '#41692f', to: '#1d3a17', ink: '#f3e7b0' },
+    image: elNombreDelViento,
   },
   {
     id: 6,
@@ -113,6 +121,7 @@ export const seedBooks = [
       en: 'Elizabeth Bennet and Mr. Darcy face their own prejudices in nineteenth-century England.',
     },
     cover: { from: '#c9a77c', to: '#8a6a43', ink: '#3b2a17' },
+    image: orgulloYPrejuicio,
   },
   {
     id: 7,
@@ -130,6 +139,7 @@ export const seedBooks = [
       en: 'In a totalitarian state that watches everything, Winston Smith dares to think for himself.',
     },
     cover: { from: '#b3261e', to: '#5e100c', ink: '#ffffff' },
+    image: novecientosOchentaYCuatro,
   },
   {
     id: 8,
@@ -165,6 +175,7 @@ export const seedBooks = [
       en: 'A young student commits a crime and struggles with guilt in the streets of Saint Petersburg.',
     },
     cover: { from: '#5a4a6e', to: '#2b2238', ink: '#f0e6d2' },
+    image: crimenYCastigo,
   },
   {
     id: 10,
@@ -182,5 +193,6 @@ export const seedBooks = [
       en: 'A novel that can be read in more than one order, between Paris and Buenos Aires.',
     },
     cover: { from: '#e0922f', to: '#a85d12', ink: '#2a1a05' },
+    image: rayuela,
   },
 ]

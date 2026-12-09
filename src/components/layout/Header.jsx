@@ -1,19 +1,16 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { SearchIcon, FiltersIcon, CartIcon, ChevronDownIcon } from '../common/Icons'
+import { SearchIcon, CartIcon } from '../common/Icons'
 import { LanguageSwitcher } from '../common/LanguageSwitcher'
-import { FiltersPanel } from './FiltersPanel'
-import { useAuth } from '../../hooks/useAuth'
+import { UserMenu } from './UserMenu'
 import { useCart } from '../../hooks/useCart'
 import { useBookCriteria } from '../../hooks/useBookCriteria'
 import styles from './Header.module.css'
 
 export const Header = ({ cartOpen, onToggleCart }) => {
   const { t } = useTranslation()
-  const { user } = useAuth()
   const { count } = useCart()
-  const { criteria, apply, activeFilters } = useBookCriteria()
-  const [filtersOpen, setFiltersOpen] = useState(false)
+  const { criteria, apply } = useBookCriteria()
 
   // El campo de búsqueda sigue a la URL (p. ej. al limpiar la búsqueda)
   const [query, setQuery] = useState(criteria.q)
@@ -23,17 +20,10 @@ export const Header = ({ cartOpen, onToggleCart }) => {
     setQuery(criteria.q)
   }
 
-  const initials = `${user.firstName[0]}${user.lastName[0]}`.toUpperCase()
-
   const handleSubmit = (event) => {
     event.preventDefault()
     apply({ q: query.trim() }) // conserva los filtros activos
   }
-
-  const filtersLabel =
-    activeFilters > 0
-      ? t('header.filtersActive', { count: activeFilters })
-      : t('header.filters')
 
   return (
     <header className={styles.header}>
@@ -57,23 +47,6 @@ export const Header = ({ cartOpen, onToggleCart }) => {
         />
       </form>
 
-      <div className={styles.filtersWrap}>
-        <button
-          type="button"
-          className={styles.filters}
-          onClick={() => setFiltersOpen((open) => !open)}
-          aria-expanded={filtersOpen}
-          aria-label={filtersLabel}
-          title={filtersLabel}
-        >
-          <FiltersIcon />
-          {activeFilters > 0 && (
-            <span className={styles.badge}>{activeFilters}</span>
-          )}
-        </button>
-        {filtersOpen && <FiltersPanel onClose={() => setFiltersOpen(false)} />}
-      </div>
-
       <LanguageSwitcher className={styles.language} />
 
       <button
@@ -90,13 +63,7 @@ export const Header = ({ cartOpen, onToggleCart }) => {
         {count > 0 && <span className={styles.badge}>{count}</span>}
       </button>
 
-      <div className={styles.user}>
-        <span className={styles.avatar} aria-hidden="true">
-          {initials}
-        </span>
-        <span className={styles.name}>{user.firstName}</span>
-        <ChevronDownIcon className={styles.chevron} />
-      </div>
+      <UserMenu />
     </header>
   )
 }

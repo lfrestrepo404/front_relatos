@@ -17,6 +17,15 @@ export const AuthProvider = ({ children }) => {
     setUser(null)
   }, [])
 
+  const updateProfile = useCallback(async (data) => {
+    const session = await authService.updateProfile(user.id, data)
+    setUser(session)
+    return session
+  }, [user])
+
+  // Crear la cuenta no inicia sesión: el usuario entra después por el login
+  const register = useCallback((data) => authService.register(data), [])
+
   const value = useMemo(
     () => ({
       user,
@@ -24,8 +33,10 @@ export const AuthProvider = ({ children }) => {
       role: user?.role ?? null,
       login,
       logout,
+      register,
+      updateProfile,
     }),
-    [user, login, logout],
+    [user, login, logout, register, updateProfile],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

@@ -49,6 +49,23 @@
   font-size: 0.95rem;
 }
 
+/* Portada grande de la ficha del libro */
+.xl {
+  width: 100%;
+  max-width: 340px;
+  padding: 14% 11% 14% 13%;
+  border-radius: 6px 16px 16px 6px;
+  box-shadow:
+    0 30px 40px -18px rgba(17, 21, 43, 0.45),
+    0 10px 18px -8px rgba(17, 21, 43, 0.3);
+}
+.xl .title {
+  font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+}
+.xl .author {
+  font-size: 1.05rem;
+}
+
 .sm {
   width: 72px;
   border-radius: 10px;
@@ -83,4 +100,93 @@
 
 .sm .title {
   font-size: 0.48rem;
+}
+
+/* ---------- Portada con imagen real ---------- */
+
+.hasImage {
+  padding: 0;
+}
+
+.hasImage::before {
+  display: none; /* el lomo lo dibuja el marco de la imagen */
+}
+
+/* Marco con forma de libro: lomo, pliegue, brillo y esquinas */
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Lomo y pliegue de la encuadernación */
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 8%;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.38) 0%,
+    rgba(0, 0, 0, 0.12) 40%,
+    rgba(255, 255, 255, 0.22) 62%,
+    rgba(0, 0, 0, 0.1) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Brillo suave de la tapa */
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+.md.hasImage,
+.sm.hasImage {
+  border-radius: 3px 8px 8px 3px;
+  box-shadow: 0 6px 10px -4px rgba(17, 21, 43, 0.4);
+}
+
+/* Tarjeta grande: el libro se ve completo, de pie, sobre un fondo teñido con
+   los colores de la portada; arriba queda espacio para la etiqueta */
+.lg.hasImage {
+  padding: 46px 20px 18px;
+}
+
+.lg .frame {
+  flex: 1;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 3px 10px 10px 3px;
+  box-shadow:
+    0 16px 22px -8px rgba(0, 0, 0, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lg .frame {
+    transform: rotate(-1.5deg);
+  }
 }

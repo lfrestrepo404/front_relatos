@@ -1,7 +1,13 @@
+import harryPotter from '../../assets/images/harry-potterc.webp'
+import cienAnos from '../../assets/images/cienañosdesoledad.jpg'
+import juegoDeTronos from '../../assets/images/juego-de-tronos-cancion-de-hielo-y-fuego-1.jpg'
+import hobbit from '../../assets/images/hobbit.webp'
+
 // Catálogo de prueba (SOLO mock). Precios en COP.
 // genre: clave traducible (ver i18n/locales). description: { es, en }.
 // format: 'fisico' | 'digital'. stock: número para físicos, null para digitales.
-// cover: colores para generar una portada con CSS hasta tener imágenes reales.
+// cover: colores para generar una portada con CSS cuando el libro no tiene imagen.
+// image (opcional): portada real; si falta, se usa la portada generada con cover.
 export const seedBooks = [
   {
     id: 1,
@@ -19,6 +25,7 @@ export const seedBooks = [
       en: 'An orphaned boy discovers he is a wizard and begins his first year at Hogwarts School.',
     },
     cover: { from: '#1b2a5c', to: '#0b1030', ink: '#f5c04a' },
+    image: harryPotter,
   },
   {
     id: 2,
@@ -36,6 +43,7 @@ export const seedBooks = [
       en: 'The story of the Buendía family across seven generations in the town of Macondo.',
     },
     cover: { from: '#5f8f2e', to: '#2f5a1c', ink: '#fff3c4' },
+    image: cienAnos,
   },
   {
     id: 3,
@@ -70,6 +78,7 @@ export const seedBooks = [
       en: 'The great houses of Westeros fight for the Iron Throne while a threat grows in the north.',
     },
     cover: { from: '#3a3f47', to: '#15181d', ink: '#d9dde3' },
+    image: juegoDeTronos,
   },
   {
     id: 5,
@@ -138,6 +147,7 @@ export const seedBooks = [
       en: 'Bilbo Baggins joins a group of dwarves on an adventure to reclaim a treasure guarded by a dragon.',
     },
     cover: { from: '#2f7d6a', to: '#154438', ink: '#f6e6a8' },
+    image: hobbit,
   },
   {
     id: 9,

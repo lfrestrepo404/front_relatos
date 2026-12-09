@@ -62,6 +62,47 @@ export const EyeOffIcon = (props) => (
   </svg>
 )
 
+export const CheckIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+)
+
+export const PhoneIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 0 0 5.7 5.7L16 13l4 1.5v3a2 2 0 0 1-2.2 2A14.5 14.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4Z" />
+  </svg>
+)
+
+export const CreditCardIcon = (props) => (
+  <svg {...base} {...props}>
+    <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+    <path d="M3 10h18M7 15h3" />
+  </svg>
+)
+
+export const WalletIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M4 8V7a2 2 0 0 1 2-2h11v3" />
+    <rect x="3" y="8" width="18" height="11" rx="2.5" />
+    <circle cx="16.5" cy="13.5" r="1.2" />
+  </svg>
+)
+
+export const BankIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M3.5 9.5 12 4l8.5 5.5" />
+    <path d="M5.5 10.5v6M10 10.5v6M14 10.5v6M18.5 10.5v6M3.5 19.5h17" />
+  </svg>
+)
+
+export const PackageIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M12 3.5 20 7.5v9L12 20.5 4 16.5v-9l8-4Z" />
+    <path d="m4 7.5 8 4 8-4M12 11.5v9" />
+  </svg>
+)
+
 export const LoginIcon = (props) => (
   <svg {...base} {...props}>
     <path d="M14 4.5h4.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H14" />

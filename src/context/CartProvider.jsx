@@ -44,6 +44,8 @@ const cartReducer = (items, action) => {
     }
     case 'remove':
       return items.filter((item) => item.book.id !== action.bookId)
+    case 'clear':
+      return []
     default:
       return items
   }
@@ -80,6 +82,7 @@ export const CartProvider = ({ userId, children }) => {
     setQuantity: (bookId, quantity) =>
       dispatch({ type: 'setQuantity', bookId, quantity }),
     remove: (bookId) => dispatch({ type: 'remove', bookId }),
+    clear: () => dispatch({ type: 'clear' }),
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

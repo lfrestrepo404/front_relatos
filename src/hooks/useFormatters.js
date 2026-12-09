@@ -12,7 +12,12 @@ export const useFormatters = () => {
       dateStyle: 'long',
       timeZone: 'UTC', // las fechas del mock son 'YYYY-MM-DD' (UTC)
     })
+    const dateTimeFormat = new Intl.DateTimeFormat(locale, {
+      dateStyle: 'long',
+      timeStyle: 'short',
+    })
     return {
+      dateTime: (iso) => dateTimeFormat.format(new Date(iso)),
       date: (iso) => dateFormat.format(new Date(iso)),
       number: (value) => numberFormat.format(value),
       price: (value) => `$${numberFormat.format(value)}`,

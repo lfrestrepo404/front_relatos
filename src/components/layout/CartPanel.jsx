@@ -116,7 +116,7 @@ export const CartPanel = ({ open, onClose }) => {
         >
           {t('cart.checkout')}
         </Button>
-        <Link className={styles.keepExploring} to="/catalogo" onClick={onClose}>
+        <Link className={styles.keepExploring} to="/" onClick={onClose}>
           {t('cart.keepExploring')}
           <ArrowRightIcon />
         </Link>

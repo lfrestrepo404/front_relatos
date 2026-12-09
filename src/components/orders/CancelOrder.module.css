@@ -1,0 +1,67 @@
+.trigger {
+  align-self: flex-start;
+  min-height: 46px;
+  padding: 0 var(--space-4);
+  font-size: 1rem;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-button);
+  background: #fff8ee;
+  border: 1.5px solid #f3d9a6;
+}
+
+.title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.text {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.label {
+  margin-top: var(--space-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.reason {
+  padding: var(--space-3);
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--color-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.reason:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.error {
+  margin: 0;
+  color: #a01c22;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.actions > * {
+  min-height: 46px;
+  padding: 0 var(--space-4);
+  font-size: 1rem;
+}

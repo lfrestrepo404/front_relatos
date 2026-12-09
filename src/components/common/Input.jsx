@@ -8,12 +8,16 @@ export const Input = ({
   icon: Icon,
   type = 'text',
   error,
+  hint,
   className = '',
   ...rest
 }) => {
   const { t } = useTranslation()
   const id = useId()
   const errorId = `${id}-error`
+  const hintId = `${id}-hint`
+  const describedBy =
+    [error && errorId, hint && hintId].filter(Boolean).join(' ') || undefined
   const [visible, setVisible] = useState(false)
   const isPassword = type === 'password'
 
@@ -29,7 +33,7 @@ export const Input = ({
           className={styles.input}
           type={isPassword && visible ? 'text' : type}
           aria-invalid={error ? 'true' : 'false'}
-          aria-describedby={error ? errorId : undefined}
+          aria-describedby={describedBy}
           {...rest}
         />
         {isPassword && (
@@ -46,6 +50,11 @@ export const Input = ({
           </button>
         )}
       </div>
+      {hint && !error && (
+        <p id={hintId} className={styles.hint}>
+          {hint}
+        </p>
+      )}
       {error && (
         <p id={errorId} className={styles.error} role="alert">
           {error}

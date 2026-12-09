@@ -8,7 +8,12 @@ export const useFormatters = () => {
   return useMemo(() => {
     const locale = i18n.language === 'en' ? 'en-US' : 'es-CO'
     const numberFormat = new Intl.NumberFormat(locale)
+    const dateFormat = new Intl.DateTimeFormat(locale, {
+      dateStyle: 'long',
+      timeZone: 'UTC', // las fechas del mock son 'YYYY-MM-DD' (UTC)
+    })
     return {
+      date: (iso) => dateFormat.format(new Date(iso)),
       number: (value) => numberFormat.format(value),
       price: (value) => `$${numberFormat.format(value)}`,
       rating: (value) => value.toFixed(1),

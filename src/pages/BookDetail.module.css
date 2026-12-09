@@ -1,0 +1,374 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 1200px;
+}
+
+.status,
+.notFound {
+  padding: var(--space-8) 0;
+  color: var(--color-text-secondary);
+}
+
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.notFound h1 {
+  color: var(--color-text);
+}
+
+.notFound p {
+  margin: 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-card);
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.back svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s;
+}
+
+.back:hover {
+  background: #fff;
+}
+
+.back:hover svg {
+  transform: translateX(-3px);
+}
+
+/* ---------- Bloque principal ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  overflow: hidden;
+  border-radius: 34px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Escenario de la portada, teñido con los colores del libro */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-6);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--from) 26%, #fff),
+    color-mix(in srgb, var(--to) 14%, var(--color-background))
+  );
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--from) 45%, transparent),
+    transparent 70%
+  );
+  filter: blur(10px);
+}
+
+.coverWrap {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  perspective: 1200px;
+}
+
+/* Tilt 3D: --rx / --ry / --s los actualiza el cursor (ver BookDetail.jsx).
+   Al salir, vuelve a la pose de reposo con un pequeño rebote. */
+.cover {
+  transform: rotateX(var(--rx, 2deg)) rotateY(var(--ry, -14deg))
+    scale(var(--s, 1));
+  transition: transform 0.9s cubic-bezier(0.22, 1.2, 0.36, 1);
+  will-change: transform;
+}
+
+/* Mientras el cursor se mueve, el seguimiento es rápido y sin rebote */
+.tracking .cover {
+  transition: transform 0.35s ease-out;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-8) clamp(var(--space-6), 4vw, var(--space-8));
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: #e6deff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.title {
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.author {
+  margin: calc(var(--space-1) * -1) 0 0;
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+}
+
+.price {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 600;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ok {
+  color: #1c7a43;
+}
+
+.low {
+  color: #8a4b00;
+}
+
+.out {
+  color: #a01c22;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.inCart {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.about {
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.subheading {
+  margin-bottom: var(--space-2);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.description {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Ficha técnica ---------- */
+
+.specs {
+  padding: var(--space-6) var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.specList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.spec dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.spec dd {
+  margin: var(--space-1) 0 0;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ---------- Relacionados ---------- */
+
+.heading {
+  margin-bottom: var(--space-4);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--space-6);
+}
+
+/* ---------- Animaciones de entrada ---------- */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes coverIn {
+  from {
+    opacity: 0;
+    transform: rotateX(2deg) rotateY(-40deg) translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(2deg) rotateY(-14deg);
+  }
+}
+
+.hero {
+  animation: fadeUp 0.6s ease-out both;
+}
+
+.cover {
+  animation: coverIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s backwards;
+}
+
+.info > * {
+  animation: fadeUp 0.6s ease-out both;
+}
+
+.info > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.info > :nth-child(3) {
+  animation-delay: 0.14s;
+}
+.info > :nth-child(4) {
+  animation-delay: 0.2s;
+}
+.info > :nth-child(5) {
+  animation-delay: 0.26s;
+}
+.info > :nth-child(6),
+.info > :nth-child(7) {
+  animation-delay: 0.32s;
+}
+
+.specs,
+.related {
+  animation: fadeUp 0.6s ease-out 0.25s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .cover,
+  .info > *,
+  .specs,
+  .related {
+    animation: none;
+  }
+
+  .cover,
+  .back,
+  .back svg {
+    transition: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    border-radius: 26px;
+  }
+
+  .stage {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .coverWrap {
+    max-width: 240px;
+  }
+
+  .info {
+    padding: var(--space-6) var(--space-4) var(--space-6);
+  }
+
+  .specs {
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 460px) {
+  .actions > * {
+    width: 100%;
+  }
+}

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { BookCover } from './BookCover'
 import { Rating } from './Rating'
@@ -24,7 +25,16 @@ export const BookCard = ({ book }) => {
         </span>
       </div>
       <div className={styles.body}>
-        <h3 className={styles.title}>{book.title}</h3>
+        <h3 className={styles.title}>
+          {/* Enlace "estirado": toda la tarjeta es clicable, el botón del carrito queda por encima */}
+          <Link
+            className={styles.titleLink}
+            to={`/libro/${book.id}`}
+            aria-label={t('books.viewDetail', { title: book.title })}
+          >
+            {book.title}
+          </Link>
+        </h3>
         <p className={styles.meta}>
           {book.author}
           <span aria-hidden="true"> · </span>

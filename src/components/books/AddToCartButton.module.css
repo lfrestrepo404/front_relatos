@@ -1,4 +1,6 @@
 .button {
+  position: relative;
+  z-index: 1; /* por encima del enlace estirado de la tarjeta */
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -31,6 +33,26 @@
   color: var(--color-text-muted);
   box-shadow: none;
   cursor: not-allowed;
+}
+
+/* Versión grande con texto (ficha del libro) */
+.full {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: auto;
+  height: 54px;
+  padding: 0 var(--space-6);
+  border-radius: 999px;
+  /* 19px en negrita cuenta como texto grande (WCAG): blanco sobre naranja cumple AA */
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.full svg {
+  width: 24px;
+  height: 24px;
 }
 
 @media (prefers-reduced-motion: reduce) {

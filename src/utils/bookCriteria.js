@@ -11,6 +11,8 @@ export const SORT_OPTIONS = [
 ]
 
 export const FILTER_KEYS = [
+  'genre',
+  'format',
   'minPrice',
   'maxPrice',
   'minRating',
@@ -20,6 +22,8 @@ export const FILTER_KEYS = [
 
 export const EMPTY_CRITERIA = {
   q: '',
+  genre: '',
+  format: '',
   minPrice: '',
   maxPrice: '',
   minRating: '',
@@ -30,6 +34,10 @@ export const EMPTY_CRITERIA = {
 
 export const parseCriteria = (params) => ({
   q: params.get('q') ?? '',
+  genre: params.get('genre') ?? '',
+  format: ['fisico', 'digital'].includes(params.get('format'))
+    ? params.get('format')
+    : '',
   minPrice: params.get('minPrice') ?? '',
   maxPrice: params.get('maxPrice') ?? '',
   minRating: params.get('minRating') ?? '',
@@ -75,6 +83,8 @@ export const filterBooks = (books, criteria, getFields) => {
 
   const scored = []
   for (const book of books) {
+    if (criteria.genre && book.genre !== criteria.genre) continue
+    if (criteria.format && book.format !== criteria.format) continue
     if (minPrice !== null && book.price < minPrice) continue
     if (maxPrice !== null && book.price > maxPrice) continue
     if (minRating !== null && book.rating < minRating) continue

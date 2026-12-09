@@ -5,6 +5,12 @@ import { Login } from '../pages/Login'
 import { Register } from '../pages/Register'
 import { Home } from '../pages/Home'
 import { BookDetail } from '../pages/BookDetail'
+import { Checkout } from '../pages/Checkout'
+import { OrderDetail } from '../pages/OrderDetail'
+import { Orders } from '../pages/Orders'
+import { Library } from '../pages/Library'
+import { Profile } from '../pages/Profile'
+import { Reader } from '../pages/Reader'
 import { ComingSoon } from '../pages/ComingSoon'
 
 export const AppRouter = () => (
@@ -19,23 +25,16 @@ export const AppRouter = () => (
       <Route element={<DashboardLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/libro/:id" element={<BookDetail />} />
-        <Route
-          path="/catalogo"
-          element={<ComingSoon titleKey="nav.explore" />}
-        />
-        <Route path="/perfil" element={<ComingSoon titleKey="nav.account" />} />
-        <Route
-          path="/biblioteca"
-          element={<ComingSoon titleKey="nav.library" />}
-        />
+        <Route path="/perfil" element={<Profile />} />
+        <Route path="/biblioteca" element={<Library />} />
+        <Route path="/biblioteca/:id/leer" element={<Reader />} />
         <Route
           path="/configuracion"
           element={<ComingSoon titleKey="nav.settings" />}
         />
-        <Route
-          path="/checkout"
-          element={<ComingSoon titleKey="nav.checkout" />}
-        />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/pedidos" element={<Orders />} />
+        <Route path="/pedidos/:id" element={<OrderDetail />} />
       </Route>
     </Route>
 

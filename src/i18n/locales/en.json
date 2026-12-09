@@ -19,8 +19,14 @@
     },
     "cardTitle": "Sign in",
     "cardSubtitle": "Access your Relatos de Papel account",
-    "email": { "label": "Email", "placeholder": "Your email" },
-    "password": { "label": "Password", "placeholder": "Your password" },
+    "email": {
+      "label": "Email",
+      "placeholder": "Your email"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Your password"
+    },
     "forgot": "Forgot your password?",
     "submit": "Sign in",
     "submitting": "Signing in...",
@@ -47,17 +53,35 @@
     "cardTitle": "Create your account",
     "cardSubtitle": "It's free and takes less than a minute",
     "optional": "(optional)",
-    "firstName": { "label": "First name", "placeholder": "Your first name" },
-    "lastName": { "label": "Last name", "placeholder": "Your last name" },
-    "email": { "label": "Email", "placeholder": "Your email" },
+    "firstName": {
+      "label": "First name",
+      "placeholder": "Your first name"
+    },
+    "lastName": {
+      "label": "Last name",
+      "placeholder": "Your last name"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Your email"
+    },
     "password": {
       "label": "Password",
       "placeholder": "Create a password",
       "hint": "At least 8 characters, with an uppercase letter, a lowercase letter and a number."
     },
-    "phone": { "label": "Phone", "placeholder": "e.g. 3001234567" },
-    "country": { "label": "Country", "placeholder": "Your country" },
-    "city": { "label": "City", "placeholder": "Your city" },
+    "phone": {
+      "label": "Phone",
+      "placeholder": "e.g. 3001234567"
+    },
+    "country": {
+      "label": "Country",
+      "placeholder": "Your country"
+    },
+    "city": {
+      "label": "City",
+      "placeholder": "Your city"
+    },
     "submit": "Create account",
     "submitting": "Creating account...",
     "haveAccount": "Already have an account?",
@@ -87,12 +111,12 @@
   "nav": {
     "label": "Main navigation",
     "home": "Home",
-    "explore": "Browse books",
     "account": "My account",
     "library": "My library",
     "settings": "Settings",
     "logout": "Sign out",
-    "checkout": "Checkout"
+    "checkout": "Checkout",
+    "orders": "My orders"
   },
   "header": {
     "searchLabel": "Search books, authors or genres",
@@ -122,7 +146,11 @@
     "units_other": "{{count}} units"
   },
   "books": {
-    "format": { "physical": "Print", "digital": "Digital", "soldOut": "Sold out" },
+    "format": {
+      "physical": "Print",
+      "digital": "Digital",
+      "soldOut": "Sold out"
+    },
     "coverAlt": "Cover of {{title}}",
     "rating": "Rated {{rating}} out of 5",
     "ratingWithVotes": "Rated {{rating}} out of 5, {{votes}} ratings",
@@ -178,7 +206,8 @@
     "carouselPrev": "Previous books",
     "carouselNext": "Next books",
     "carouselPosition": "Showing {{from}} to {{to}} of {{total}}",
-    "carouselSlide": "{{current}} of {{total}}"
+    "carouselSlide": "{{current}} of {{total}}",
+    "catalogTitle": "Book catalog"
   },
   "results": {
     "title": "Results",
@@ -212,9 +241,228 @@
     "errors": {
       "price": "The minimum price cannot be higher than the maximum.",
       "year": "The start year cannot be later than the end year."
-    }
+    },
+    "genre": "Genre",
+    "allGenres": "All",
+    "format": "Format",
+    "anyFormat": "All",
+    "formatOptions": {
+      "fisico": "Print",
+      "digital": "Digital"
+    },
+    "clearAll": "Clear filters",
+    "bar": "Catalog filters",
+    "genreGroup": "Filter by genre"
   },
   "comingSoon": {
     "text": "This section will be built in a later step."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "emptyTitle": "Your cart is empty",
+    "emptyText": "Add some books to be able to check out.",
+    "emptyAction": "Explore books",
+    "shipping": {
+      "title": "Delivery details",
+      "subtitle": "For your print books",
+      "digitalOnly": "Your order only has digital books: you do not need a delivery address.",
+      "fullName": {
+        "label": "Full name",
+        "placeholder": "Who receives the order"
+      },
+      "phone": {
+        "label": "Phone",
+        "placeholder": "e.g. 3001234567"
+      },
+      "country": {
+        "label": "Country",
+        "placeholder": "Your country"
+      },
+      "city": {
+        "label": "City",
+        "placeholder": "Your city"
+      },
+      "address": {
+        "label": "Address",
+        "placeholder": "Street, number, apartment"
+      },
+      "notes": {
+        "label": "Notes (optional)",
+        "placeholder": "e.g. tower, front desk, schedule"
+      }
+    },
+    "payment": {
+      "title": "Payment method",
+      "legend": "Choose how you want to pay",
+      "methods": {
+        "card": {
+          "name": "Credit or debit card",
+          "description": "Visa, Mastercard and others"
+        },
+        "paypal": {
+          "name": "PayPal",
+          "description": "Pay with your PayPal account"
+        },
+        "pse": {
+          "name": "PSE / bank transfer",
+          "description": "Debit from your bank account"
+        }
+      },
+      "card": {
+        "number": {
+          "label": "Card number",
+          "placeholder": "0000 0000 0000 0000"
+        },
+        "holder": {
+          "label": "Cardholder name",
+          "placeholder": "As shown on the card"
+        },
+        "expiry": {
+          "label": "Expiry",
+          "placeholder": "MM/YY"
+        },
+        "cvv": {
+          "label": "CVV",
+          "placeholder": "123"
+        }
+      },
+      "testHint": "Simulated payment. Use 4242 4242 4242 4242 to approve or 4000 0000 0000 0002 to get it declined.",
+      "redirectNote": "We will simulate the redirect to {{method}} and the payment approval."
+    },
+    "summary": {
+      "title": "Order summary",
+      "units_one": "{{count}} unit",
+      "units_other": "{{count}} units",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "pay": "Pay {{total}}",
+      "paying": "Processing payment...",
+      "cancel": "Cancel payment",
+      "secure": "Simulated payment: no real money is charged."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "phoneInvalid": "The phone number format is not valid.",
+      "cardNumber": "The card number is not valid.",
+      "expiryInvalid": "Use the MM/YY format.",
+      "expiryPast": "The card is expired.",
+      "cvvInvalid": "The CVV must have 3 or 4 digits.",
+      "form": "Check the highlighted fields to continue.",
+      "rejected": "The payment was declined. Check the details or try another method. No order was created and nothing was charged.",
+      "cancelled": "You cancelled the payment. No order was created and your cart is unchanged.",
+      "outOfStock": "There are not enough units left of: {{titles}}. Adjust your cart and try again.",
+      "generic": "We could not process the payment. Please try again."
+    }
+  },
+  "order": {
+    "loading": "Loading order...",
+    "notFoundTitle": "We could not find this order",
+    "notFoundText": "It may not exist or it belongs to another account.",
+    "confirmedTitle": "Payment approved!",
+    "confirmedText": "Your order {{id}} was confirmed and saved to your account.",
+    "title": "Order {{id}}",
+    "date": "Date",
+    "status": "Status",
+    "statuses": {
+      "paid": "Paid",
+      "preparing": "Preparing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelRequested": "Cancellation requested",
+      "cancelled": "Cancelled"
+    },
+    "items": "Items",
+    "units_one": "{{count}} unit",
+    "units_other": "{{count}} units",
+    "total": "Total paid",
+    "payment": "Payment",
+    "paymentMethods": {
+      "card": "Card ending in {{last4}}",
+      "paypal": "PayPal",
+      "pse": "PSE / bank transfer"
+    },
+    "shipping": "Delivery",
+    "digitalTitle": "Digital books",
+    "digitalText": "Your digital books are now available in My library.",
+    "goLibrary": "Go to My library",
+    "keepExploring": "Keep exploring",
+    "cancel": {
+      "action": "Request cancellation",
+      "title": "Do you want to request the cancellation?",
+      "text": "You can cancel while the order has not been shipped. An agent will review your request and let you know the outcome.",
+      "reasonLabel": "Reason (optional)",
+      "reasonPlaceholder": "Tell us why you want to cancel",
+      "confirm": "Confirm request",
+      "sending": "Sending...",
+      "back": "Back",
+      "error": "We could not send the request. Please try again.",
+      "requestedTitle": "Cancellation requested",
+      "requestedText": "We received your request on {{date}}. An agent will review it and let you know the outcome.",
+      "notAllowed": "This order can no longer be cancelled because it has been shipped."
+    }
+  },
+  "library": {
+    "title": "My library",
+    "loading": "Loading your library...",
+    "empty": "You have no purchased books yet. Once you buy, they will show up here: digital ones to read instantly and print ones with your order tracking.",
+    "emptyAction": "Explore books",
+    "count_one": "{{count}} purchased book",
+    "count_other": "{{count}} purchased books",
+    "filterLabel": "Filter my library",
+    "filters": {
+      "all": "All",
+      "digital": "Digital",
+      "fisico": "Print"
+    },
+    "emptyFilter": "You do not have books of this type yet.",
+    "purchased": "Purchased on {{date}}",
+    "units_one": "{{count}} unit",
+    "units_other": "{{count}} units",
+    "read": "Read now",
+    "viewOrder": "View order",
+    "readTitle": "Read {{title}}",
+    "orderTitle": "View the order for {{title}}"
+  },
+  "reader": {
+    "back": "My library",
+    "notAvailableTitle": "You cannot open this book",
+    "notAvailableText": "You can only read digital books you have already bought with an approved payment.",
+    "page": "Page {{current}} of {{total}}",
+    "prev": "Previous page",
+    "next": "Next page",
+    "progress": "Reading progress",
+    "synopsis": "Synopsis",
+    "demoTitle": "Demo reading view",
+    "demoText": "The full book content will load from the server once the backend exists. Your reading progress is already saved to your account."
+  },
+  "userMenu": {
+    "open": "Open {{name}} menu",
+    "title": "User menu",
+    "profile": "My profile"
+  },
+  "profile": {
+    "title": "My profile",
+    "personalData": "Personal details",
+    "email": "Email",
+    "emailHint": "Your email is your username and cannot be changed.",
+    "save": "Save changes",
+    "saving": "Saving...",
+    "saved": "Done, your details were updated.",
+    "saveError": "We could not save the changes. Please try again.",
+    "roles": {
+      "cliente": "Customer",
+      "admin": "Administrator"
+    }
+  },
+  "orders": {
+    "title": "My orders",
+    "loading": "Loading your orders...",
+    "empty": "You have no orders yet. Once you buy, they will show up here with their status.",
+    "emptyAction": "Explore books",
+    "count_one": "{{count}} order",
+    "count_other": "{{count}} orders",
+    "products_one": "{{count}} item",
+    "products_other": "{{count}} items",
+    "viewDetail": "View details"
   }
 }

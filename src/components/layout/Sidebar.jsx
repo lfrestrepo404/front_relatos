@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Logo } from '../common/Logo'
 import {
   HomeIcon,
-  BookOpenIcon,
   UserIcon,
   LibraryIcon,
+  PackageIcon,
   SettingsIcon,
   LogoutIcon,
 } from '../common/Icons'
@@ -14,9 +14,9 @@ import styles from './Sidebar.module.css'
 
 const links = [
   { to: '/', key: 'home', icon: HomeIcon, end: true },
-  { to: '/catalogo', key: 'explore', icon: BookOpenIcon },
-  { to: '/perfil', key: 'account', icon: UserIcon },
   { to: '/biblioteca', key: 'library', icon: LibraryIcon },
+  { to: '/pedidos', key: 'orders', icon: PackageIcon },
+  { to: '/perfil', key: 'account', icon: UserIcon },
   { to: '/configuracion', key: 'settings', icon: SettingsIcon },
 ]
 

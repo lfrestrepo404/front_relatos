@@ -14,9 +14,10 @@ export const useBookCriteria = () => {
   const navigate = useNavigate()
   const criteria = useMemo(() => parseCriteria(params), [params])
 
-  const apply = (next) => {
+  // replace: los filtros de la barra no llenan el historial del navegador
+  const apply = (next, { replace = false } = {}) => {
     const query = toSearchParams({ ...criteria, ...next }).toString()
-    navigate(query ? `/?${query}` : '/')
+    navigate(query ? `/?${query}` : '/', { replace })
   }
 
   return {

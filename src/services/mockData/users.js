@@ -1,5 +1,5 @@
 // Usuarios de prueba (SOLO mock). Con la API real, las contraseñas nunca viajan ni se guardan en el front.
-// Roles: 'cliente' | 'admin' (RF-03). Los permisos finales aún no están definidos por el negocio.
+// Roles: 'cliente' | 'personal' | 'admin' (RF-03). Los permisos finales aún no están definidos por el negocio.
 export const seedUsers = [
   {
     id: 1,
@@ -23,6 +23,18 @@ export const seedUsers = [
     country: 'Colombia',
     city: 'Bogotá',
     role: 'admin',
+    language: 'es',
+  },
+  {
+    id: 3,
+    firstName: 'María',
+    lastName: 'Soto',
+    email: 'personal@relatos.com',
+    password: 'Personal123!',
+    phone: '',
+    country: 'Colombia',
+    city: 'Bogotá',
+    role: 'personal',
     language: 'es',
   },
 ]

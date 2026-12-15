@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { AuthContext } from './authContext'
 import * as authService from '../services/authService'
+import { can as canAccess, isStaffRole } from '../utils/permissions'
 
 export const AuthProvider = ({ children }) => {
   // Se restaura la sesión al montar, sin parpadeo de "no autenticado"
@@ -31,6 +32,8 @@ export const AuthProvider = ({ children }) => {
       user,
       isAuthenticated: Boolean(user),
       role: user?.role ?? null,
+      isStaff: isStaffRole(user?.role),
+      can: (module) => canAccess(user, module),
       login,
       logout,
       register,

@@ -25,20 +25,22 @@ const clientLinks = [
 ]
 
 const adminLinks = [
-  { to: '/admin', key: 'adminDashboard', icon: DashboardIcon, end: true },
-  { to: '/admin/catalogo', key: 'adminCatalog', icon: LibraryIcon },
-  { to: '/admin/inventario', key: 'adminInventory', icon: BoxIcon },
-  { to: '/admin/pedidos', key: 'adminOrders', icon: PackageIcon },
-  { to: '/admin/usuarios', key: 'adminUsers', icon: UsersIcon },
-  { to: '/admin/reportes', key: 'adminReports', icon: ChartIcon },
+  { to: '/admin', key: 'adminDashboard', icon: DashboardIcon, end: true, module: 'dashboard' },
+  { to: '/admin/catalogo', key: 'adminCatalog', icon: LibraryIcon, module: 'catalog' },
+  { to: '/admin/inventario', key: 'adminInventory', icon: BoxIcon, module: 'inventory' },
+  { to: '/admin/pedidos', key: 'adminOrders', icon: PackageIcon, module: 'orders' },
+  { to: '/admin/usuarios', key: 'adminUsers', icon: UsersIcon, module: 'users' },
+  { to: '/admin/reportes', key: 'adminReports', icon: ChartIcon, module: 'reports' },
   { to: '/perfil', key: 'account', icon: UserIcon },
   { to: '/configuracion', key: 'settings', icon: SettingsIcon },
 ]
 
 export const Sidebar = () => {
   const { t } = useTranslation()
-  const { logout, role } = useAuth()
-  const links = role === 'admin' ? adminLinks : clientLinks
+  const { logout, isStaff, can } = useAuth()
+  const links = isStaff
+    ? adminLinks.filter((link) => !link.module || can(link.module))
+    : clientLinks
 
   return (
     <aside className={styles.sidebar}>

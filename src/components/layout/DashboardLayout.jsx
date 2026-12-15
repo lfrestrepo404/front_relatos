@@ -10,7 +10,7 @@ import styles from './DashboardLayout.module.css'
 export const DashboardLayout = () => {
   const { t } = useTranslation()
   const [cartOpen, setCartOpen] = useState(false)
-  const isAdmin = useAuth().role === 'admin'
+  const isStaff = useAuth().isStaff
 
   // Escape cierra el carrito
   useEffect(() => {
@@ -35,7 +35,7 @@ export const DashboardLayout = () => {
           <Outlet />
         </main>
       </div>
-      {!isAdmin && <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />}
+      {!isStaff && <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />}
       {cartOpen && (
         <div
           className={styles.overlay}

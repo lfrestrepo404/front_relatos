@@ -11,12 +11,23 @@ const toPublicUser = (user) => {
   return publicUser
 }
 
+// Al restaurar la sesión se relee la cuenta: así los cambios de rol, permisos o
+// estado hechos por un administrador se aplican sin volver a iniciar sesión.
 export const getStoredSession = () => {
+  let session = null
   try {
-    return JSON.parse(localStorage.getItem(SESSION_KEY))
+    session = JSON.parse(localStorage.getItem(SESSION_KEY))
   } catch {
     return null
   }
+  if (!session) return null
+  const account = getAllUsers().find((u) => u.id === session.id)
+  if (!account) return session
+  if (account.active === false) {
+    localStorage.removeItem(SESSION_KEY)
+    return null
+  }
+  return toPublicUser(account)
 }
 
 // Mock: las cuentas registradas se guardan en localStorage junto a los usuarios semilla.
@@ -42,9 +53,9 @@ const getOverrides = () => {
   }
 }
 
-const getAllUsers = () => {
+const getAllUsers = (extra = []) => {
   const overrides = getOverrides()
-  return [...seedUsers, ...getRegisteredUsers()].map((user) => ({
+  return [...seedUsers, ...getRegisteredUsers(), ...extra].map((user) => ({
     ...user,
     ...(overrides[user.id] ?? {}),
   }))
@@ -71,6 +82,7 @@ export const register = async (data) => {
     city: data.city?.trim() ?? '',
     role: 'cliente',
     language: data.language ?? 'es',
+    createdAt: new Date().toISOString(),
   }
   localStorage.setItem(
     USERS_KEY,
@@ -88,6 +100,11 @@ export const login = async ({ email, password }) => {
   if (!found) {
     const error = new Error('INVALID_CREDENTIALS')
     error.code = 'INVALID_CREDENTIALS'
+    throw error
+  }
+  if (found.active === false) {
+    const error = new Error('ACCOUNT_DISABLED')
+    error.code = 'ACCOUNT_DISABLED'
     throw error
   }
   const session = toPublicUser(found)
@@ -117,4 +134,14 @@ export const updateProfile = async (userId, data) => {
   const session = { ...getStoredSession(), ...fields }
   localStorage.setItem(SESSION_KEY, JSON.stringify(session))
   return session
+}
+
+// --- Gestión de cuentas (RF-03): lo usa el servicio del administrador ---
+export const listAccounts = (extra = []) => getAllUsers(extra).map(toPublicUser)
+
+// Guarda cambios de rol, permisos o estado sobre cualquier cuenta
+export const patchAccount = (userId, changes) => {
+  const overrides = getOverrides()
+  overrides[userId] = { ...overrides[userId], ...changes }
+  localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides))
 }

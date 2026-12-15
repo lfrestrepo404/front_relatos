@@ -11,7 +11,7 @@ import styles from './Header.module.css'
 export const Header = ({ cartOpen, onToggleCart }) => {
   const { t } = useTranslation()
   const { count } = useCart()
-  const isAdmin = useAuth().role === 'admin'
+  const isStaff = useAuth().isStaff
   const { criteria, apply } = useBookCriteria()
 
   // El campo de búsqueda sigue a la URL (p. ej. al limpiar la búsqueda)
@@ -29,7 +29,7 @@ export const Header = ({ cartOpen, onToggleCart }) => {
 
   return (
     <header className={styles.header}>
-      {isAdmin ? (
+      {isStaff ? (
         <div className={styles.spacer} />
       ) : (
       <form
@@ -55,7 +55,7 @@ export const Header = ({ cartOpen, onToggleCart }) => {
 
       <LanguageSwitcher className={styles.language} />
 
-      {!isAdmin && (
+      {!isStaff && (
       <button
         type="button"
         className={styles.cartButton}

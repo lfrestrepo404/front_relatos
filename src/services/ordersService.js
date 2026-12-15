@@ -140,6 +140,7 @@ export const requestCancellation = async (id, userId, reason = '') => {
     ...orders[index],
     status: 'cancelRequested',
     cancellation: {
+      previousStatus: orders[index].status,
       requestedAt: new Date().toISOString(),
       reason: reason.trim(),
     },

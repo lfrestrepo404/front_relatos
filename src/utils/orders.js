@@ -8,3 +8,16 @@ export const hasPhysicalItems = (order) =>
 
 export const canRequestCancellation = (order) =>
   CANCELLABLE_STATUSES.includes(order.status) && hasPhysicalItems(order)
+
+// Siguiente estado en el flujo de atención (RF-12). Un pedido solo digital
+// pasa directo de pagado a entregado (el acceso se habilita al pagar).
+export const nextStatus = (order) => {
+  if (order.status === 'paid') return hasPhysicalItems(order) ? 'preparing' : 'delivered'
+  if (order.status === 'preparing') return 'shipped'
+  if (order.status === 'shipped') return 'delivered'
+  return null
+}
+
+// El personal puede cancelar un pedido físico que aún no se envió
+export const canCancelByStore = (order) =>
+  ['paid', 'preparing'].includes(order.status) && hasPhysicalItems(order)

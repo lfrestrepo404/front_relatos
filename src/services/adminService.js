@@ -1,7 +1,8 @@
 import { delay } from './delay'
 import { getBooks } from './booksService'
 import { seedUsers } from './mockData/users'
-import { buildDemoOrders, DEMO_DAYS, demoCustomers } from './mockData/demoSales'
+import { DEMO_DAYS, demoCustomers } from './mockData/demoSales'
+import { loadAllOrders } from './adminOrdersService'
 import { dailySales } from '../utils/adminStats'
 
 // Mock: métricas del panel calculadas en el cliente. Mezcla ventas de
@@ -21,16 +22,7 @@ export const getDashboardStats = async () => {
   await delay(400)
   const books = await getBooks()
   const users = [...seedUsers, ...read('rdp_users')]
-  const nameOf = (order) => {
-    if (order.customer) return order.customer
-    const user = users.find((u) => u.id === order.userId)
-    return user ? `${user.firstName} ${user.lastName}` : order.shipping?.fullName ?? '—'
-  }
-
-  const orders = [...buildDemoOrders(), ...read('rdp_orders')].map((o) => ({
-    ...o,
-    customer: nameOf(o),
-  }))
+  const orders = loadAllOrders()
   const physical = books.filter((b) => b.stock !== null)
 
   return {

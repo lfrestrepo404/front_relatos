@@ -135,6 +135,17 @@ export const OrderDetail = () => {
           </div>
         )}
 
+        {order.cancellation?.resolution === 'rejected' && order.status !== 'cancelRequested' && (
+          <div className={styles.notice} role="status">
+            <strong>{t('order.cancel.rejectedTitle')}</strong>
+            <span>{t('order.cancel.rejectedText')}</span>
+          </div>
+        )}
+
+        {order.shipment?.tracking && (
+          <p className={styles.hint}>{t('order.tracking', { code: order.shipment.tracking })}</p>
+        )}
+
         {canRequestCancellation(order) && (
           <CancelOrder order={order} userId={user.id} onRequested={setUpdated} />
         )}

@@ -30,13 +30,15 @@ const statusFor = (age, random) => {
 }
 
 export const buildDemoOrders = (now = new Date()) => {
-  const random = seeded(2026)
   const orders = []
-  let number = 900
 
   for (let age = DEMO_DAYS - 1; age >= 0; age -= 1) {
     const day = new Date(now)
     day.setDate(now.getDate() - age)
+    // Semilla por día: los pedidos y sus ids no cambian al pasar los días
+    const stamp = day.getMonth() * 100 + day.getDate()
+    const random = seeded(2026 * 1000 + stamp)
+    const mmdd = String(stamp + 100).padStart(4, "0")
     const weekend = [0, 6].includes(day.getDay())
     // Tendencia al alza + fines de semana más fuertes
     const base = 1.5 + ((DEMO_DAYS - age) / DEMO_DAYS) * 2.5 + (weekend ? 1.5 : 0)
@@ -63,9 +65,8 @@ export const buildDemoOrders = (now = new Date()) => {
       const createdAt = new Date(day)
       createdAt.setHours(8 + Math.floor(random() * 13), Math.floor(random() * 60), 0, 0)
       if (createdAt > now) createdAt.setTime(now.getTime() - 60000)
-      number += 1
       orders.push({
-        id: `RP-0${number}`,
+        id: `RP-${mmdd}-${String(i + 1).padStart(2, "0")}`,
         userId: customer.id,
         customer: customer.name,
         createdAt: createdAt.toISOString(),

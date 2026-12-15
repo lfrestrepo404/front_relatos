@@ -243,3 +243,27 @@ export const BoxIcon = (props) => (
     <path d="M3.5 7.5h17v12h-17zM3.5 7.5 6 4h12l2.5 3.5M10 12h4" />
   </svg>
 )
+
+export const EditIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3ZM13.5 6.5l3 3" />
+  </svg>
+)
+
+export const HistoryIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4h4M12 7.5V12l3 2" />
+  </svg>
+)
+
+export const ArchiveIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4" />
+  </svg>
+)
+
+export const RestoreIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M4 12a8 8 0 1 1 2.5 5.8M4 18v-5h5" />
+  </svg>
+)

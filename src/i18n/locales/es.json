@@ -37,7 +37,8 @@
       "emailInvalid": "El correo no tiene un formato válido.",
       "passwordRequired": "Ingresa tu contraseña.",
       "invalidCredentials": "El correo o la contraseña no son válidos.",
-      "generic": "No pudimos iniciar sesión. Inténtalo de nuevo."
+      "generic": "No pudimos iniciar sesión. Inténtalo de nuevo.",
+      "disabled": "Tu cuenta está desactivada. Contacta a un administrador."
     }
   },
   "register": {
@@ -404,8 +405,11 @@
       "error": "No pudimos enviar la solicitud. Inténtalo de nuevo.",
       "requestedTitle": "Cancelación solicitada",
       "requestedText": "Recibimos tu solicitud el {{date}}. Un asesor la revisará y te avisaremos del resultado.",
-      "notAllowed": "Este pedido ya no se puede cancelar porque fue enviado."
-    }
+      "notAllowed": "Este pedido ya no se puede cancelar porque fue enviado.",
+      "rejectedTitle": "Solicitud de cancelación rechazada",
+      "rejectedText": "Tu pedido sigue su curso y no fue cancelado."
+    },
+    "tracking": "Guía de envío: {{code}}"
   },
   "library": {
     "title": "Mi biblioteca",
@@ -457,7 +461,8 @@
     "saveError": "No pudimos guardar los cambios. Inténtalo de nuevo.",
     "roles": {
       "cliente": "Cliente",
-      "admin": "Administrador"
+      "admin": "Administrador",
+      "personal": "Personal"
     }
   },
   "orders": {
@@ -535,6 +540,307 @@
     },
     "status": {
       "title": "Pedidos por estado"
+    },
+    "orders": {
+      "title": "Gestión de pedidos",
+      "subtitle_one": "{{count}} pedido",
+      "subtitle_other": "{{count}} pedidos",
+      "search": "Buscar por pedido o cliente",
+      "filterStatus": "Filtrar por estado",
+      "all": "Todos",
+      "items": "Libros",
+      "empty": "No hay pedidos con esos criterios.",
+      "page": "Página {{current}} de {{pages}}",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "backToList": "Volver a pedidos",
+      "notFound": "No encontramos este pedido.",
+      "customerData": "Cliente y entrega",
+      "demoPayment": "Pago registrado",
+      "demoAddress": "Dirección registrada (pedido de demostración)",
+      "tracking": "Guía de envío",
+      "noTracking": "Sin guía registrada",
+      "cancelRequest": "Solicitud de cancelación",
+      "requestedOn": "Solicitada el {{date}}",
+      "requestedGeneric": "El cliente solicitó cancelar este pedido.",
+      "noReason": "El cliente no indicó un motivo.",
+      "approve": "Aprobar cancelación",
+      "reject": "Rechazar solicitud",
+      "manage": "Gestionar pedido",
+      "finalState": "Este pedido ya está en su estado final.",
+      "advance": {
+        "preparing": "Marcar en preparación",
+        "shipped": "Marcar como enviado",
+        "delivered": "Marcar como entregado"
+      },
+      "trackingLabel": "Número de guía (opcional)",
+      "trackingPlaceholder": "Ej. 9988776655",
+      "cancelOrder": "Cancelar pedido",
+      "cancelConfirm": "Se cancelará el pedido y se devolverán las unidades al inventario. ¿Continuar?",
+      "cancelYes": "Sí, cancelar pedido",
+      "history": "Historial",
+      "created": "Pedido creado",
+      "updated": "Estado actualizado.",
+      "approved": "Cancelación aprobada. El pedido quedó cancelado.",
+      "rejected": "Solicitud rechazada. El pedido sigue su curso.",
+      "cancelled": "Pedido cancelado.",
+      "actionError": "No se pudo completar la acción. Inténtalo de nuevo."
+    },
+    "catalog": {
+      "title": "Catálogo de libros",
+      "subtitle_one": "{{count}} libro",
+      "subtitle_other": "{{count}} libros",
+      "new": "Nuevo libro",
+      "search": "Buscar por título o autor",
+      "filterState": "Filtrar por estado",
+      "filters": {
+        "all": "Todos",
+        "active": "Activos",
+        "inactive": "Dados de baja"
+      },
+      "empty": "No hay libros con esos criterios.",
+      "book": "Libro",
+      "genre": "Género",
+      "format": "Formato",
+      "price": "Precio",
+      "stock": "Stock",
+      "state": "Estado",
+      "actions": "Acciones",
+      "active": "Activo",
+      "inactive": "De baja",
+      "edit": "Editar",
+      "deactivate": "Dar de baja",
+      "reactivate": "Reactivar",
+      "confirm": "Confirmar",
+      "confirmLabel": "Confirmar cambio de estado",
+      "backToList": "Volver al catálogo",
+      "notFound": "No encontramos este libro."
+    },
+    "bookForm": {
+      "newTitle": "Nuevo libro",
+      "editTitle": "Editar libro",
+      "title": "Título",
+      "author": "Autor",
+      "price": "Precio (COP)",
+      "stock": "Unidades en stock",
+      "digitalNote": "Los libros digitales no manejan inventario.",
+      "releaseDate": "Fecha de publicación",
+      "image": "Imagen de portada (URL)",
+      "imageHint": "Opcional. Sin imagen se genera una portada con colores.",
+      "descEs": "Descripción (español)",
+      "descEn": "Descripción (inglés)",
+      "descEnHint": "Opcional. Si la dejas vacía se usa la descripción en español.",
+      "save": "Guardar libro",
+      "saving": "Guardando...",
+      "saveError": "No pudimos guardar el libro. Inténtalo de nuevo.",
+      "preview": "Vista previa",
+      "previewTitle": "Título del libro",
+      "errors": {
+        "required": "Este campo es obligatorio.",
+        "price": "Ingresa un precio mayor a 0.",
+        "stock": "Ingresa un número entero de 0 o más.",
+        "image": "Usa una URL que empiece por http:// o https://."
+      }
+    },
+    "inventory": {
+      "title": "Inventario",
+      "subtitle": "Existencias de libros físicos. Los digitales no manejan inventario.",
+      "totalUnits": "Unidades en stock",
+      "lowStock": "Con pocas unidades",
+      "filterLevel": "Filtrar por nivel",
+      "filters": {
+        "all": "Todos",
+        "out": "Agotados",
+        "low": "Pocas unidades",
+        "ok": "Disponibles"
+      },
+      "units": "Unidades",
+      "level": "Nivel",
+      "levels": {
+        "out": "Agotado",
+        "low": "Pocas unidades",
+        "ok": "Disponible"
+      },
+      "adjust": "Ajustar",
+      "newUnits": "Nuevas unidades",
+      "reason": "Motivo",
+      "reasons": {
+        "restock": "Reposición",
+        "adjustment": "Ajuste de inventario",
+        "damage": "Daño o pérdida",
+        "sale": "Venta",
+        "cancellation": "Pedido cancelado"
+      },
+      "save": "Guardar",
+      "saved": "Inventario de «{{title}}» actualizado.",
+      "saveError": "No se pudo actualizar el inventario. Inténtalo de nuevo.",
+      "errors": {
+        "invalid": "Ingresa un número entero de 0 o más.",
+        "same": "La cantidad es igual a la actual.",
+        "restock": "Ingresa un número entero mayor a 0."
+      },
+      "movements": "Últimos movimientos",
+      "change": "Cambio",
+      "restock": "Reponer",
+      "unitsReceived": "Unidades recibidas",
+      "reference": "Referencia",
+      "referencePlaceholder": "Proveedor o remisión",
+      "notePlaceholder": "Nota (opcional)",
+      "restocked": "«{{title}}»: se registraron {{units}} unidades recibidas.",
+      "history": "Movimientos",
+      "movementsOf": "Movimientos de «{{title}}»",
+      "showAll": "Ver todos",
+      "noMovements": "Este libro aún no tiene movimientos."
+    },
+    "users": {
+      "title": "Usuarios y roles",
+      "subtitle": "Consulta las cuentas y asigna roles, permisos y estado.",
+      "total": "Usuarios registrados",
+      "team": "Equipo interno",
+      "teamHint": "{{staff}} personal · {{admins}} administradores",
+      "inactive": "Cuentas inactivas",
+      "search": "Buscar por nombre o correo",
+      "filterLabel": "Filtrar por rol o estado",
+      "filters": {
+        "all": "Todos",
+        "cliente": "Clientes",
+        "personal": "Personal",
+        "admin": "Administradores",
+        "inactive": "Inactivos"
+      },
+      "empty": "No hay usuarios con esos criterios.",
+      "user": "Usuario",
+      "role": "Rol",
+      "state": "Estado",
+      "orders": "Pedidos",
+      "since": "Registro",
+      "disabled": "Inactiva",
+      "manage": "Gestionar usuario",
+      "backToList": "Volver a usuarios",
+      "notFound": "No encontramos este usuario.",
+      "roleAndAccess": "Rol y acceso",
+      "permissions": "Módulos del panel",
+      "allAccess": "El administrador tiene acceso a todos los módulos.",
+      "roleDesc": {
+        "cliente": "Compra libros y gestiona sus pedidos. No entra al panel.",
+        "personal": "Usa el panel solo en los módulos que le asignes.",
+        "admin": "Acceso total, incluida la gestión de usuarios."
+      },
+      "modules": {
+        "dashboard": "Panel de resumen",
+        "catalog": "Catálogo",
+        "inventory": "Inventario",
+        "orders": "Pedidos",
+        "users": "Usuarios y roles",
+        "reports": "Reportes"
+      },
+      "accountActive": "Cuenta activa",
+      "accountActiveHint": "Si la desactivas, no podrá iniciar sesión.",
+      "save": "Guardar cambios",
+      "saved": "Cambios guardados. Se aplican de inmediato en su cuenta.",
+      "errors": {
+        "SELF_CHANGE": "No puedes cambiar tu propio rol ni el estado de tu cuenta.",
+        "LAST_ADMIN": "No se puede: el sistema quedaría sin administradores activos.",
+        "INSUFFICIENT_PERMISSIONS": "Solo un administrador puede otorgar o modificar el rol de administrador.",
+        "NO_CHANGES": "No hay cambios por guardar.",
+        "generic": "No se pudo guardar. La configuración anterior se mantiene."
+      },
+      "selfNote": "Es tu propia cuenta: no puedes cambiar tu rol ni desactivarla.",
+      "adminOnlyNote": "Solo un administrador puede modificar cuentas de administrador.",
+      "data": "Datos de la cuenta",
+      "phone": "Teléfono",
+      "location": "Ubicación",
+      "history": "Historial de cambios",
+      "noHistory": "Aún no hay cambios registrados.",
+      "changedBy": "Cambio de {{name}}",
+      "fields": {
+        "role": "Rol",
+        "active": "Estado",
+        "permissions": "Módulos"
+      },
+      "noAccessTitle": "Sin módulos asignados",
+      "noAccessText": "Tu cuenta aún no tiene módulos del panel. Pide a un administrador que te asigne acceso."
+    }
+  },
+  "landing": {
+    "nav": {
+      "label": "Secciones",
+      "how": "Cómo funciona",
+      "benefits": "Beneficios",
+      "catalog": "Catálogo"
+    },
+    "login": "Inicia sesión",
+    "register": "Crea tu cuenta",
+    "badge": "Tu librería de confianza",
+    "titleStart": "Tu próxima historia favorita",
+    "titleAccent": "te está esperando.",
+    "lead": "Descubre libros físicos y digitales, compra en minutos y lee cuando quieras desde tu biblioteca personal en Relatos de Papel.",
+    "ctaPrimary": "Empieza gratis",
+    "ctaSecondary": "Ya tengo cuenta",
+    "stats": {
+      "titles": "títulos",
+      "formats": "formatos: físico y digital",
+      "access": "tu biblioteca siempre abierta"
+    },
+    "featured": {
+      "title": "Explora nuestro catálogo",
+      "subtitle": "Busca por título, autor o género y filtra a tu gusto.",
+      "searchLabel": "Buscar libros",
+      "searchPlaceholder": "Busca por título, autor o género…",
+      "showMore": "Ver más libros",
+      "note": "Abre cualquier libro para ver su detalle."
+    },
+    "how": {
+      "title": "Cómo funciona",
+      "subtitle": "De la búsqueda a la lectura en tres pasos.",
+      "steps": {
+        "explore": {
+          "title": "Explora",
+          "text": "Busca por título, autor o género y filtra por formato, precio o valoración."
+        },
+        "buy": {
+          "title": "Compra",
+          "text": "Agrega a tu carrito y paga en un par de clics. Sigue tu pedido en todo momento."
+        },
+        "read": {
+          "title": "Lee",
+          "text": "Tus libros digitales quedan en tu biblioteca, con lector propio y progreso guardado."
+        }
+      }
+    },
+    "benefits": {
+      "title": "Pensada para lectores",
+      "items": {
+        "formats": {
+          "title": "Físico y digital",
+          "text": "Elige el formato que prefieras para cada libro."
+        },
+        "secure": {
+          "title": "Compra segura",
+          "text": "Tu cuenta y tus pedidos protegidos con inicio de sesión."
+        },
+        "tracking": {
+          "title": "Seguimiento de pedidos",
+          "text": "Consulta el estado de cada envío, desde el pago hasta la entrega."
+        },
+        "free": {
+          "title": "Registro gratuito",
+          "text": "Crear tu cuenta no cuesta nada y toma menos de un minuto."
+        }
+      }
+    },
+    "band": {
+      "title": "¿Listo para tu próxima lectura?",
+      "text": "Crea tu cuenta y empieza a construir tu biblioteca hoy.",
+      "primary": "Crear mi cuenta",
+      "secondary": "Iniciar sesión"
+    },
+    "footer": "© Relatos de Papel. Proyecto académico de Desarrollo Web Full Stack.",
+    "modal": {
+      "close": "Cerrar detalle",
+      "login": "Inicia sesión para comprar",
+      "noAccount": "¿Aún no tienes cuenta?",
+      "register": "Regístrate gratis"
     }
   }
 }

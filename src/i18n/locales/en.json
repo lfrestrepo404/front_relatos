@@ -37,7 +37,8 @@
       "emailInvalid": "The email format is not valid.",
       "passwordRequired": "Enter your password.",
       "invalidCredentials": "The email or password is not valid.",
-      "generic": "We could not sign you in. Please try again."
+      "generic": "We could not sign you in. Please try again.",
+      "disabled": "Your account is disabled. Please contact an administrator."
     }
   },
   "register": {
@@ -404,8 +405,11 @@
       "error": "We could not send the request. Please try again.",
       "requestedTitle": "Cancellation requested",
       "requestedText": "We received your request on {{date}}. An agent will review it and let you know the outcome.",
-      "notAllowed": "This order can no longer be cancelled because it has been shipped."
-    }
+      "notAllowed": "This order can no longer be cancelled because it has been shipped.",
+      "rejectedTitle": "Cancellation request rejected",
+      "rejectedText": "Your order goes on and was not cancelled."
+    },
+    "tracking": "Tracking number: {{code}}"
   },
   "library": {
     "title": "My library",
@@ -457,7 +461,8 @@
     "saveError": "We could not save the changes. Please try again.",
     "roles": {
       "cliente": "Customer",
-      "admin": "Administrator"
+      "admin": "Administrator",
+      "personal": "Staff"
     }
   },
   "orders": {
@@ -535,6 +540,307 @@
     },
     "status": {
       "title": "Orders by status"
+    },
+    "orders": {
+      "title": "Order management",
+      "subtitle_one": "{{count}} order",
+      "subtitle_other": "{{count}} orders",
+      "search": "Search by order or customer",
+      "filterStatus": "Filter by status",
+      "all": "All",
+      "items": "Books",
+      "empty": "No orders match those criteria.",
+      "page": "Page {{current}} of {{pages}}",
+      "prev": "Previous",
+      "next": "Next",
+      "backToList": "Back to orders",
+      "notFound": "We could not find this order.",
+      "customerData": "Customer and delivery",
+      "demoPayment": "Payment recorded",
+      "demoAddress": "Address on file (demo order)",
+      "tracking": "Tracking number",
+      "noTracking": "No tracking number",
+      "cancelRequest": "Cancellation request",
+      "requestedOn": "Requested on {{date}}",
+      "requestedGeneric": "The customer asked to cancel this order.",
+      "noReason": "The customer did not give a reason.",
+      "approve": "Approve cancellation",
+      "reject": "Reject request",
+      "manage": "Manage order",
+      "finalState": "This order is already in its final state.",
+      "advance": {
+        "preparing": "Mark as preparing",
+        "shipped": "Mark as shipped",
+        "delivered": "Mark as delivered"
+      },
+      "trackingLabel": "Tracking number (optional)",
+      "trackingPlaceholder": "E.g. 9988776655",
+      "cancelOrder": "Cancel order",
+      "cancelConfirm": "The order will be cancelled and the units returned to inventory. Continue?",
+      "cancelYes": "Yes, cancel order",
+      "history": "History",
+      "created": "Order created",
+      "updated": "Status updated.",
+      "approved": "Cancellation approved. The order is now cancelled.",
+      "rejected": "Request rejected. The order goes on.",
+      "cancelled": "Order cancelled.",
+      "actionError": "The action could not be completed. Please try again."
+    },
+    "catalog": {
+      "title": "Book catalog",
+      "subtitle_one": "{{count}} book",
+      "subtitle_other": "{{count}} books",
+      "new": "New book",
+      "search": "Search by title or author",
+      "filterState": "Filter by state",
+      "filters": {
+        "all": "All",
+        "active": "Active",
+        "inactive": "Retired"
+      },
+      "empty": "No books match those criteria.",
+      "book": "Book",
+      "genre": "Genre",
+      "format": "Format",
+      "price": "Price",
+      "stock": "Stock",
+      "state": "State",
+      "actions": "Actions",
+      "active": "Active",
+      "inactive": "Retired",
+      "edit": "Edit",
+      "deactivate": "Retire",
+      "reactivate": "Reactivate",
+      "confirm": "Confirm",
+      "confirmLabel": "Confirm state change",
+      "backToList": "Back to catalog",
+      "notFound": "We could not find this book."
+    },
+    "bookForm": {
+      "newTitle": "New book",
+      "editTitle": "Edit book",
+      "title": "Title",
+      "author": "Author",
+      "price": "Price (COP)",
+      "stock": "Units in stock",
+      "digitalNote": "Digital books have no inventory.",
+      "releaseDate": "Release date",
+      "image": "Cover image (URL)",
+      "imageHint": "Optional. Without an image a colored cover is generated.",
+      "descEs": "Description (Spanish)",
+      "descEn": "Description (English)",
+      "descEnHint": "Optional. If left empty the Spanish description is used.",
+      "save": "Save book",
+      "saving": "Saving...",
+      "saveError": "We could not save the book. Please try again.",
+      "preview": "Preview",
+      "previewTitle": "Book title",
+      "errors": {
+        "required": "This field is required.",
+        "price": "Enter a price above 0.",
+        "stock": "Enter a whole number, 0 or more.",
+        "image": "Use a URL starting with http:// or https://."
+      }
+    },
+    "inventory": {
+      "title": "Inventory",
+      "subtitle": "Stock of physical books. Digital books have no inventory.",
+      "totalUnits": "Units in stock",
+      "lowStock": "Running low",
+      "filterLevel": "Filter by level",
+      "filters": {
+        "all": "All",
+        "out": "Out of stock",
+        "low": "Low stock",
+        "ok": "In stock"
+      },
+      "units": "Units",
+      "level": "Level",
+      "levels": {
+        "out": "Out of stock",
+        "low": "Low stock",
+        "ok": "In stock"
+      },
+      "adjust": "Adjust",
+      "newUnits": "New units",
+      "reason": "Reason",
+      "reasons": {
+        "restock": "Restock",
+        "adjustment": "Inventory adjustment",
+        "damage": "Damage or loss",
+        "sale": "Sale",
+        "cancellation": "Cancelled order"
+      },
+      "save": "Save",
+      "saved": "Inventory for “{{title}}” updated.",
+      "saveError": "The inventory could not be updated. Please try again.",
+      "errors": {
+        "invalid": "Enter a whole number, 0 or more.",
+        "same": "The quantity is the same as the current one.",
+        "restock": "Enter a whole number above 0."
+      },
+      "movements": "Latest movements",
+      "change": "Change",
+      "restock": "Restock",
+      "unitsReceived": "Units received",
+      "reference": "Reference",
+      "referencePlaceholder": "Supplier or delivery note",
+      "notePlaceholder": "Note (optional)",
+      "restocked": "“{{title}}”: {{units}} received units recorded.",
+      "history": "Movements",
+      "movementsOf": "Movements for “{{title}}”",
+      "showAll": "View all",
+      "noMovements": "This book has no movements yet."
+    },
+    "users": {
+      "title": "Users and roles",
+      "subtitle": "Review accounts and assign roles, permissions and status.",
+      "total": "Registered users",
+      "team": "Internal team",
+      "teamHint": "{{staff}} staff · {{admins}} administrators",
+      "inactive": "Inactive accounts",
+      "search": "Search by name or email",
+      "filterLabel": "Filter by role or status",
+      "filters": {
+        "all": "All",
+        "cliente": "Customers",
+        "personal": "Staff",
+        "admin": "Administrators",
+        "inactive": "Inactive"
+      },
+      "empty": "No users match those criteria.",
+      "user": "User",
+      "role": "Role",
+      "state": "Status",
+      "orders": "Orders",
+      "since": "Registered",
+      "disabled": "Inactive",
+      "manage": "Manage user",
+      "backToList": "Back to users",
+      "notFound": "We could not find this user.",
+      "roleAndAccess": "Role and access",
+      "permissions": "Panel modules",
+      "allAccess": "Administrators have access to every module.",
+      "roleDesc": {
+        "cliente": "Buys books and manages their orders. No panel access.",
+        "personal": "Uses the panel only in the modules you assign.",
+        "admin": "Full access, including user management."
+      },
+      "modules": {
+        "dashboard": "Summary dashboard",
+        "catalog": "Catalog",
+        "inventory": "Inventory",
+        "orders": "Orders",
+        "users": "Users and roles",
+        "reports": "Reports"
+      },
+      "accountActive": "Active account",
+      "accountActiveHint": "If disabled, they will not be able to sign in.",
+      "save": "Save changes",
+      "saved": "Changes saved. They apply to the account right away.",
+      "errors": {
+        "SELF_CHANGE": "You cannot change your own role or account status.",
+        "LAST_ADMIN": "Not allowed: the system would be left without active administrators.",
+        "INSUFFICIENT_PERMISSIONS": "Only an administrator can grant or change the administrator role.",
+        "NO_CHANGES": "There are no changes to save.",
+        "generic": "Could not save. The previous configuration was kept."
+      },
+      "selfNote": "This is your own account: you cannot change your role or disable it.",
+      "adminOnlyNote": "Only an administrator can modify administrator accounts.",
+      "data": "Account details",
+      "phone": "Phone",
+      "location": "Location",
+      "history": "Change history",
+      "noHistory": "No changes recorded yet.",
+      "changedBy": "Change by {{name}}",
+      "fields": {
+        "role": "Role",
+        "active": "Status",
+        "permissions": "Modules"
+      },
+      "noAccessTitle": "No modules assigned",
+      "noAccessText": "Your account has no panel modules yet. Ask an administrator to grant you access."
+    }
+  },
+  "landing": {
+    "nav": {
+      "label": "Sections",
+      "how": "How it works",
+      "benefits": "Benefits",
+      "catalog": "Catalog"
+    },
+    "login": "Sign in",
+    "register": "Create account",
+    "badge": "Your trusted bookstore",
+    "titleStart": "Your next favorite story",
+    "titleAccent": "is waiting for you.",
+    "lead": "Discover print and digital books, buy in minutes and read whenever you want from your personal library at Relatos de Papel.",
+    "ctaPrimary": "Get started free",
+    "ctaSecondary": "I already have an account",
+    "stats": {
+      "titles": "titles",
+      "formats": "formats: print and digital",
+      "access": "your library always open"
+    },
+    "featured": {
+      "title": "Explore our catalog",
+      "subtitle": "Search by title, author or genre and filter your way.",
+      "searchLabel": "Search books",
+      "searchPlaceholder": "Search by title, author or genre…",
+      "showMore": "Show more books",
+      "note": "Open any book to see its details."
+    },
+    "how": {
+      "title": "How it works",
+      "subtitle": "From search to reading in three steps.",
+      "steps": {
+        "explore": {
+          "title": "Explore",
+          "text": "Search by title, author or genre and filter by format, price or rating."
+        },
+        "buy": {
+          "title": "Buy",
+          "text": "Add to your cart and pay in a couple of clicks. Follow your order at every step."
+        },
+        "read": {
+          "title": "Read",
+          "text": "Your digital books live in your library, with a built-in reader and saved progress."
+        }
+      }
+    },
+    "benefits": {
+      "title": "Built for readers",
+      "items": {
+        "formats": {
+          "title": "Print and digital",
+          "text": "Pick the format you prefer for each book."
+        },
+        "secure": {
+          "title": "Safe checkout",
+          "text": "Your account and orders are protected by sign-in."
+        },
+        "tracking": {
+          "title": "Order tracking",
+          "text": "Check the status of every shipment, from payment to delivery."
+        },
+        "free": {
+          "title": "Free sign-up",
+          "text": "Creating your account costs nothing and takes under a minute."
+        }
+      }
+    },
+    "band": {
+      "title": "Ready for your next read?",
+      "text": "Create your account and start building your library today.",
+      "primary": "Create my account",
+      "secondary": "Sign in"
+    },
+    "footer": "© Relatos de Papel. Academic project for Full Stack Web Development.",
+    "modal": {
+      "close": "Close details",
+      "login": "Sign in to buy",
+      "noAccount": "Don’t have an account yet?",
+      "register": "Sign up free"
     }
   }
 }

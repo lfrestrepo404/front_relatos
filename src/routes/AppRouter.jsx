@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { AdminOnly, ClientOnly, PublicOnlyRoute, RouteGuard } from './RouteGuard'
+import { ClientOnly, PublicOnlyRoute, RequirePermission, RouteGuard, StaffOnly } from './RouteGuard'
 import { DashboardLayout } from '../components/layout/DashboardLayout'
 import { Login } from '../pages/Login'
 import { Register } from '../pages/Register'
@@ -11,7 +11,14 @@ import { Orders } from '../pages/Orders'
 import { Library } from '../pages/Library'
 import { Profile } from '../pages/Profile'
 import { Reader } from '../pages/Reader'
-import { Dashboard } from '../pages/admin/Dashboard'
+import { StaffHome } from '../pages/admin/StaffHome'
+import { AdminUsers } from '../pages/admin/Users'
+import { UserManage } from '../pages/admin/UserManage'
+import { AdminOrders } from '../pages/admin/Orders'
+import { OrderManage } from '../pages/admin/OrderManage'
+import { AdminInventory } from '../pages/admin/Inventory'
+import { AdminCatalog } from '../pages/admin/Catalog'
+import { BookForm } from '../pages/admin/BookForm'
 import { ComingSoon } from '../pages/ComingSoon'
 
 export const AppRouter = () => (
@@ -34,13 +41,27 @@ export const AppRouter = () => (
           <Route path="/pedidos/:id" element={<OrderDetail />} />
         </Route>
 
-        <Route path="/admin" element={<AdminOnly />}>
-          <Route index element={<Dashboard />} />
-          <Route path="catalogo" element={<ComingSoon titleKey="nav.adminCatalog" />} />
-          <Route path="inventario" element={<ComingSoon titleKey="nav.adminInventory" />} />
-          <Route path="pedidos" element={<ComingSoon titleKey="nav.adminOrders" />} />
-          <Route path="usuarios" element={<ComingSoon titleKey="nav.adminUsers" />} />
-          <Route path="reportes" element={<ComingSoon titleKey="nav.adminReports" />} />
+        <Route path="/admin" element={<StaffOnly />}>
+          <Route index element={<StaffHome />} />
+          <Route element={<RequirePermission module="catalog" />}>
+            <Route path="catalogo" element={<AdminCatalog />} />
+            <Route path="catalogo/nuevo" element={<BookForm />} />
+            <Route path="catalogo/:id" element={<BookForm />} />
+          </Route>
+          <Route element={<RequirePermission module="inventory" />}>
+            <Route path="inventario" element={<AdminInventory />} />
+          </Route>
+          <Route element={<RequirePermission module="orders" />}>
+            <Route path="pedidos" element={<AdminOrders />} />
+            <Route path="pedidos/:id" element={<OrderManage />} />
+          </Route>
+          <Route element={<RequirePermission module="users" />}>
+            <Route path="usuarios" element={<AdminUsers />} />
+            <Route path="usuarios/:id" element={<UserManage />} />
+          </Route>
+          <Route element={<RequirePermission module="reports" />}>
+            <Route path="reportes" element={<ComingSoon titleKey="nav.adminReports" />} />
+          </Route>
         </Route>
 
         <Route path="/perfil" element={<Profile />} />

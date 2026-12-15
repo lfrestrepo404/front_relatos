@@ -1,0 +1,229 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Buscador grande */
+.search {
+  position: relative;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto var(--space-2);
+}
+.search input {
+  width: 100%;
+  height: 68px;
+  padding: 0 var(--space-6) 0 68px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-panel);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.search input::placeholder {
+  color: var(--color-text-muted);
+}
+.search input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 5px rgba(251, 80, 18, 0.15);
+}
+.searchIcon {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translateY(-50%);
+  color: var(--color-primary-text);
+  pointer-events: none;
+}
+
+/* Filtros */
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.chips {
+  display: flex;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-x: auto;
+  padding: 4px 2px;
+}
+.chip {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(43, 40, 90, 0.08);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.chip:hover {
+  color: var(--color-text);
+}
+.chip[aria-pressed='true'] {
+  background: var(--color-text);
+  color: #fff;
+}
+
+.tools {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(43, 40, 90, 0.08);
+}
+.segmented button {
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
+}
+
+.sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.sort select {
+  appearance: none;
+  height: 38px;
+  padding: 0 40px 0 var(--space-4);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(43, 40, 90, 0.08);
+  cursor: pointer;
+}
+.sort svg {
+  position: absolute;
+  right: 14px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  color: var(--color-text-secondary);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  color: var(--color-text-secondary);
+}
+.summary p {
+  margin: 0;
+}
+.clear {
+  border: 0;
+  background: none;
+  color: var(--color-primary-text);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Grilla 3 x 4: las tarjetas son las mismas BookCard de las vistas internas */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* La entrada al hacer scroll la anima AOS (data-aos en cada tarjeta) */
+.item {
+  display: flex;
+}
+.item > * {
+  flex: 1;
+}
+
+.empty {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.more {
+  align-self: center;
+  height: 48px;
+  padding: 0 var(--space-6);
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.more:hover {
+  background: var(--color-background-soft);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tools {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .search input {
+    height: 58px;
+    font-size: 1.05rem;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+}

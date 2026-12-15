@@ -35,8 +35,8 @@ export const Login = () => {
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
-  // Si venía de una ruta privada, vuelve a ella después de iniciar sesión
-  const redirectTo = location.state?.from?.pathname ?? '/'
+  // Si venía de una ruta privada, vuelve a ella; si no, el cliente entra a su perfil
+  const redirectTo = location.state?.from?.pathname ?? '/perfil'
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -66,13 +66,16 @@ export const Login = () => {
 
     setSubmitting(true)
     try {
-      await login(form)
-      navigate(redirectTo, { replace: true })
+      const session = await login(form)
+      const isStaff = session.role !== 'cliente'
+      navigate(isStaff ? '/admin' : redirectTo, { replace: true })
     } catch (error) {
       setSubmitError(
         error.code === 'INVALID_CREDENTIALS'
           ? 'login.errors.invalidCredentials'
-          : 'login.errors.generic',
+          : error.code === 'ACCOUNT_DISABLED'
+            ? 'login.errors.disabled'
+            : 'login.errors.generic',
       )
       setSubmitting(false)
     }

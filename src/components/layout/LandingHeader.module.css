@@ -1,0 +1,145 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  pointer-events: none; /* solo la barra recibe clics */
+}
+
+/* Barra al 100% del ancho, con margen interno del 5% a cada lado */
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-4) 5%;
+  border-bottom: 1px solid transparent;
+  overflow: hidden;
+  pointer-events: auto;
+  transition:
+    padding 0.35s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+/* Con scroll: la barra se vuelve de vidrio (blur) y más compacta, sin cambiar de ancho */
+.scrolled .bar {
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+  background: rgba(255, 255, 255, 0.62);
+  border-bottom-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 30px rgba(43, 40, 90, 0.12);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+}
+
+.logo {
+  flex: none;
+  display: inline-flex;
+  text-decoration: none;
+  color: inherit;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-2);
+}
+.nav a {
+  white-space: nowrap;
+  position: relative;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.nav a:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.7);
+}
+.nav a[aria-current='true'] {
+  color: var(--color-primary-text);
+  background: var(--color-primary-soft);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.linkBtn {
+  white-space: nowrap;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.linkBtn:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.cta {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--color-primary), #d63a05);
+  box-shadow: 0 8px 20px rgba(251, 80, 18, 0.3);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(251, 80, 18, 0.4);
+}
+
+/* Progreso de lectura de la página, pegado al borde inferior de la barra */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), #ffa24d);
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.scrolled .progress {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .linkBtn {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .bar,
+  .cta {
+    transition: none;
+  }
+}

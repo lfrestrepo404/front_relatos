@@ -1,0 +1,480 @@
+.page {
+  max-width: 100vw;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip; /* clip (no hidden): hidden crearía un segundo scroll vertical */
+  background:
+    radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.9), transparent 45%),
+    var(--color-background);
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-4);
+  top: -80px;
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-weight: 600;
+}
+.skip:focus {
+  top: var(--space-2);
+}
+
+/* ---------- Botones (enlaces con aspecto de botón) ---------- */
+
+.pill,
+.pillGhost,
+.pillLight {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 54px;
+  padding: 0 var(--space-6);
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.pill svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.2s ease;
+}
+.pill:hover svg {
+  transform: translateX(4px);
+}
+
+.pill {
+  color: #fff;
+  background: linear-gradient(90deg, var(--color-primary), #d63a05);
+  box-shadow: 0 8px 20px rgba(251, 80, 18, 0.3);
+}
+.pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(251, 80, 18, 0.4);
+}
+
+.pillGhost {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+}
+.pillGhost:hover {
+  background: var(--color-background-soft);
+}
+
+.pillLight {
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+.pillLight:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: var(--space-8);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 140px clamp(var(--space-4), 6vw, 100px) var(--space-8);
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  background: #e6deff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.badge svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary-text);
+}
+
+.title {
+  font-size: clamp(2.3rem, 4.8vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.accent {
+  color: var(--color-primary);
+}
+
+.lead {
+  margin: 0;
+  max-width: 560px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stats li {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+.stats strong {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--color-text);
+}
+
+/* Composición de portadas */
+.stage {
+  position: relative;
+  min-height: 440px;
+}
+
+.blob {
+  position: absolute;
+  inset: 4% 6% 0 6%;
+  border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%;
+  background: linear-gradient(160deg, #e4dbff 0%, #d3c5fb 100%);
+}
+
+.heroBook {
+  position: absolute;
+  width: 38%;
+  max-width: none;
+  transition: transform 0.4s ease;
+}
+.heroBook1 {
+  left: 6%;
+  top: 22%;
+  transform: rotate(-8deg);
+}
+.heroBook2 {
+  left: 31%;
+  top: 4%;
+  z-index: 2;
+  width: 42%;
+}
+.heroBook3 {
+  right: 4%;
+  top: 28%;
+  transform: rotate(7deg);
+}
+.stage:hover .heroBook1 {
+  transform: rotate(-12deg) translateX(-8px);
+}
+.stage:hover .heroBook3 {
+  transform: rotate(11deg) translateX(8px);
+}
+
+/* ---------- Secciones ---------- */
+
+.section {
+  scroll-margin-top: 72px; /* deja libre el menú fijo al saltar con un enlace */
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-8) clamp(var(--space-4), 6vw, 100px);
+}
+
+.soft {
+  max-width: none;
+  background: var(--color-background-soft);
+}
+.soft > * {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.sectionHead {
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+.sectionHead h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 800;
+}
+.sectionHead p {
+  margin: var(--space-2) auto 0;
+  max-width: 560px;
+  color: var(--color-text-secondary);
+  font-size: 1.1rem;
+}
+
+/* Estantería */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bookCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.bookCard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-panel);
+}
+
+.shelfCover {
+  max-width: none;
+  margin-bottom: var(--space-2);
+}
+
+.bookTitle {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.bookAuthor {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.shelfNote {
+  margin: var(--space-6) 0 0;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* Pasos */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.step h3 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: 1.25rem;
+}
+.step p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.stepNum {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-6);
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #e4dbff;
+}
+
+.stepIcon,
+.benefitIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
+}
+.stepIcon svg,
+.benefitIcon svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Beneficios */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.benefit {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-secondary);
+}
+.benefit h3 {
+  font-size: 1.1rem;
+  margin-bottom: var(--space-1);
+}
+.benefit p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* Banda final */
+.band {
+  max-width: 1200px;
+  margin: var(--space-4) auto var(--space-8);
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--radius-panel);
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(251, 80, 18, 0.35), transparent 45%),
+    var(--color-text);
+}
+.band h2 {
+  color: #fff;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 800;
+}
+.band p {
+  margin: var(--space-3) auto var(--space-6);
+  max-width: 520px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.1rem;
+}
+.band .cta {
+  justify-content: center;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-4) clamp(var(--space-4), 6vw, 100px) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+.footer p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Adaptación ---------- */
+
+@media (max-width: 1100px) {
+  .shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding-top: 110px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage {
+    min-height: 380px;
+  }
+  .steps,
+  .benefits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .stage {
+    min-height: 300px;
+  }
+  .cta > * {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroBook,
+  .bookCard,
+  .pill,
+  .pill svg {
+    transition: none;
+  }
+}
+
+/* ---------- Detalles sutiles ---------- */
+
+/* Tarjetas de pasos y beneficios: elevación leve al pasar el cursor */
+.step,
+.benefit {
+  transition:
+    translate 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.step:hover,
+.benefit:hover {
+  /* translate (no transform): AOS usa transform en estos elementos */
+  translate: 0 -4px;
+  box-shadow: var(--shadow-panel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step,
+  .benefit {
+    transition: none;
+  }
+}

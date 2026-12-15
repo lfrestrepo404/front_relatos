@@ -2,12 +2,14 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { BookCover } from './BookCover'
 import { Rating } from './Rating'
+import { ArrowRightIcon } from '../common/Icons'
 import { AddToCartButton } from './AddToCartButton'
 import { useFormatters } from '../../hooks/useFormatters'
 import styles from './BookCard.module.css'
 
 // Tarjeta grande: libros destacados y resultados de búsqueda
-export const BookCard = ({ book }) => {
+// onOpen (opcional): en la landing el título abre un modal y no hay carrito
+export const BookCard = ({ book, onOpen }) => {
   const { t } = useTranslation()
   const fmt = useFormatters()
   const soldOut = book.stock === 0
@@ -27,13 +29,25 @@ export const BookCard = ({ book }) => {
       <div className={styles.body}>
         <h3 className={styles.title}>
           {/* Enlace "estirado": toda la tarjeta es clicable, el botón del carrito queda por encima */}
-          <Link
-            className={styles.titleLink}
-            to={`/libro/${book.id}`}
-            aria-label={t('books.viewDetail', { title: book.title })}
-          >
-            {book.title}
-          </Link>
+          {onOpen ? (
+            <button
+              type="button"
+              className={styles.titleLink}
+              onClick={() => onOpen(book)}
+              aria-haspopup="dialog"
+              aria-label={t('books.viewDetail', { title: book.title })}
+            >
+              {book.title}
+            </button>
+          ) : (
+            <Link
+              className={styles.titleLink}
+              to={`/libro/${book.id}`}
+              aria-label={t('books.viewDetail', { title: book.title })}
+            >
+              {book.title}
+            </Link>
+          )}
         </h3>
         <p className={styles.meta}>
           {book.author}
@@ -43,7 +57,13 @@ export const BookCard = ({ book }) => {
         <Rating value={book.rating} count={book.reviewsCount} />
         <div className={styles.footer}>
           <span className={styles.price}>{fmt.price(book.price)}</span>
-          <AddToCartButton book={book} />
+          {onOpen ? (
+            <span className={styles.more} aria-hidden="true">
+              <ArrowRightIcon />
+            </span>
+          ) : (
+            <AddToCartButton book={book} />
+          )}
         </div>
       </div>
     </article>

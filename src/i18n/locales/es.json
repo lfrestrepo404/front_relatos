@@ -359,7 +359,8 @@
       "cancelled": "Cancelaste el pago. No se creó el pedido y tu carrito sigue igual.",
       "outOfStock": "Ya no hay unidades suficientes de: {{titles}}. Ajusta tu carrito e inténtalo de nuevo.",
       "generic": "No pudimos procesar el pago. Inténtalo de nuevo."
-    }
+    },
+    "success": "¡Pedido {{id}} realizado con éxito! Puedes seguirlo desde tu perfil."
   },
   "order": {
     "loading": "Cargando pedido...",

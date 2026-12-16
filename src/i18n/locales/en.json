@@ -359,7 +359,8 @@
       "cancelled": "You cancelled the payment. No order was created and your cart is unchanged.",
       "outOfStock": "There are not enough units left of: {{titles}}. Adjust your cart and try again.",
       "generic": "We could not process the payment. Please try again."
-    }
+    },
+    "success": "Order {{id}} placed successfully! You can track it from your profile."
   },
   "order": {
     "loading": "Loading order...",

@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { BookCover } from './BookCover'
 import { Rating } from './Rating'
 import { ArrowRightIcon } from '../common/Icons'
-import { AddToCartButton } from './AddToCartButton'
 import { useFormatters } from '../../hooks/useFormatters'
 import styles from './BookCard.module.css'
 
@@ -57,13 +56,10 @@ export const BookCard = ({ book, onOpen }) => {
         <Rating value={book.rating} count={book.reviewsCount} />
         <div className={styles.footer}>
           <span className={styles.price}>{fmt.price(book.price)}</span>
-          {onOpen ? (
-            <span className={styles.more} aria-hidden="true">
-              <ArrowRightIcon />
-            </span>
-          ) : (
-            <AddToCartButton book={book} />
-          )}
+          {/* Solo se compra desde la vista del libro: aquí solo se invita a ver el detalle */}
+          <span className={styles.more} aria-hidden="true">
+            <ArrowRightIcon />
+          </span>
         </div>
       </div>
     </article>

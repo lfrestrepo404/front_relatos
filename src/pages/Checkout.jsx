@@ -95,8 +95,10 @@ export const Checkout = () => {
         },
         { signal: controller.signal },
       )
+      // Pago satisfactorio (Actividad 1): alerta, vaciar carrito y volver a la principal, en ese orden
+      window.alert(t('checkout.success', { id: order.id }))
       clear()
-      navigate(`/pedidos/${order.id}`, { replace: true, state: { justPaid: true } })
+      navigate('/', { replace: true })
     } catch (error) {
       setSubmitError({
         key: ERROR_KEYS[error.code] ?? 'checkout.errors.generic',

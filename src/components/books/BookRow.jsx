@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { BookCover } from './BookCover'
 import { Rating } from './Rating'
-import { AddToCartButton } from './AddToCartButton'
 import { useFormatters } from '../../hooks/useFormatters'
 import styles from './BookRow.module.css'
 
@@ -28,7 +27,6 @@ export const BookRow = ({ book }) => {
         <Rating value={book.rating} />
         <div className={styles.footer}>
           <span className={styles.price}>{fmt.price(book.price)}</span>
-          <AddToCartButton book={book} />
         </div>
       </div>
     </article>

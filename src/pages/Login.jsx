@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
-import { Logo } from '../components/common/Logo'
-import { LanguageSwitcher } from '../components/common/LanguageSwitcher'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import { LandingHeader } from '../components/layout/LandingHeader'
 import { Input } from '../components/common/Input'
 import { Button } from '../components/common/Button'
 import {
@@ -27,6 +27,7 @@ const features = [
 
 export const Login = () => {
   const { t } = useTranslation()
+  useScrollReveal()
   const [form, setForm] = useState({ email: '', password: '' })
   const [errors, setErrors] = useState({})
   const [submitError, setSubmitError] = useState('')
@@ -35,8 +36,8 @@ export const Login = () => {
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
-  // Si venía de una ruta privada, vuelve a ella; si no, el cliente entra a su perfil
-  const redirectTo = location.state?.from?.pathname ?? '/perfil'
+  // Si venía de una ruta privada, vuelve a ella; si no, entra al inicio
+  const redirectTo = location.state?.from?.pathname ?? '/'
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -85,10 +86,7 @@ export const Login = () => {
     <div className={styles.page}>
       <div className={styles.wave} aria-hidden="true" />
 
-      <header className={styles.header}>
-        <Logo />
-        <LanguageSwitcher />
-      </header>
+      <LandingHeader showNav={false} />
 
       <main className={styles.layout}>
         <section className={styles.hero} aria-labelledby="hero-title">
@@ -96,7 +94,7 @@ export const Login = () => {
             <BookOpenIcon />
             {t('login.badge')}
           </span>
-          <h1 id="hero-title" className={styles.title}>
+          <h1 id="hero-title" className={styles.title} data-aos="fade-up">
             {t('login.titleStart')}
             <span className={styles.accent}> {t('login.titleAccent')}</span>
           </h1>
@@ -116,7 +114,12 @@ export const Login = () => {
           />
         </section>
 
-        <section className={styles.cardWrap} aria-labelledby="login-title">
+        <section
+          className={styles.cardWrap}
+          aria-labelledby="login-title"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
           <div className={styles.blob} aria-hidden="true" />
           <div className={styles.card}>
             <div className={styles.cardIcon} aria-hidden="true">

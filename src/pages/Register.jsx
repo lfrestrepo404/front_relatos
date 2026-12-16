@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
-import { Logo } from '../components/common/Logo'
-import { LanguageSwitcher } from '../components/common/LanguageSwitcher'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import { LandingHeader } from '../components/layout/LandingHeader'
 import { Input } from '../components/common/Input'
 import { Button } from '../components/common/Button'
 import {
@@ -43,6 +43,7 @@ const features = [
 
 export const Register = () => {
   const { t, i18n } = useTranslation()
+  useScrollReveal()
   const { register } = useAuth()
   const navigate = useNavigate()
 
@@ -109,13 +110,10 @@ export const Register = () => {
     <div className={base.page}>
       <div className={base.wave} aria-hidden="true" />
 
-      <header className={base.header}>
-        <Logo />
-        <LanguageSwitcher />
-      </header>
+      <LandingHeader showNav={false} />
 
       <main className={base.layout}>
-        <section className={base.hero} aria-labelledby="hero-title">
+        <section className={base.hero} aria-labelledby="hero-title" data-aos="fade-up">
           <span className={base.badge}>
             <BookOpenIcon />
             {t('register.badge')}
@@ -135,7 +133,12 @@ export const Register = () => {
           </ul>
         </section>
 
-        <section className={base.cardWrap} aria-labelledby="register-title">
+        <section
+          className={base.cardWrap}
+          aria-labelledby="register-title"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
           <div className={base.blob} aria-hidden="true" />
           <div className={base.card}>
             {createdEmail ? (

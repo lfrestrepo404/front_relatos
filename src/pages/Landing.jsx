@@ -1,8 +1,6 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import AOS from 'aos'
-import 'aos/dist/aos.css'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useBooks } from '../hooks/useBooks'
 import { useFormatters } from '../hooks/useFormatters'
 import { Logo } from '../components/common/Logo'
@@ -40,11 +38,7 @@ export const Landing = () => {
   const fmt = useFormatters()
   const { books } = useBooks()
 
-  // Animaciones al hacer scroll (AOS); se desactivan si el usuario pidió menos movimiento
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    AOS.init({ duration: 600, easing: 'ease-out', once: true, offset: 60, disable: reduce })
-  }, [])
+  useScrollReveal()
 
   // Portadas del hero: las mejor valoradas
   const heroBooks = [...books].sort((a, b) => b.rating - a.rating).slice(0, 3)

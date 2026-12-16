@@ -768,7 +768,9 @@
       "label": "Sections",
       "how": "How it works",
       "benefits": "Benefits",
-      "catalog": "Catalog"
+      "catalog": "Catalog",
+      "open": "Open menu",
+      "close": "Close menu"
     },
     "login": "Sign in",
     "register": "Create account",

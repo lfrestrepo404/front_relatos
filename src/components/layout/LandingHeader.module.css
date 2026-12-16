@@ -123,16 +123,127 @@
   opacity: 1;
 }
 
-@media (max-width: 900px) {
-  .nav {
+/* ---------- Menú hamburguesa ---------- */
+
+.toggle,
+.panel {
+  display: none;
+}
+
+.toggle {
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+.toggle svg {
+  width: 24px;
+  height: 24px;
+}
+
+.panel {
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(320px, calc(100% - 24px));
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  margin: var(--space-2) 12px 0 auto;
+  padding: var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-panel);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  pointer-events: auto;
+}
+.panel nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+.panel nav a,
+.panelLogin,
+.panelCta {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 var(--space-4);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.panel nav a[aria-current='true'] {
+  color: var(--color-primary-text);
+  background: var(--color-primary-soft);
+}
+.panelLogin,
+.panelCta {
+  justify-content: center;
+  font-weight: 700;
+}
+.panelLogin {
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+}
+.panelCta {
+  color: #fff;
+  background: linear-gradient(90deg, var(--color-primary), #d63a05);
+}
+.panelLang {
+  display: none;
+  justify-content: center;
+  padding-top: var(--space-1);
+}
+
+/* Landing: los enlaces de sección no caben por debajo de 1180px */
+@media (max-width: 1179px) {
+  .withNav .nav {
+    display: none;
+  }
+  .withNav .toggle {
+    display: inline-flex;
+  }
+  .withNav .panel {
+    display: flex;
+  }
+  .withNav .linkBtn {
     display: none;
   }
 }
-@media (max-width: 600px) {
-  .linkBtn {
+
+/* Móvil: en la barra quedan solo el logo y la hamburguesa */
+@media (max-width: 699px) {
+  .bar {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .header .linkBtn,
+  .header .cta,
+  .header .actions > :not(.toggle) {
     display: none;
   }
+  .header .toggle {
+    display: inline-flex;
+  }
+  .header .panel {
+    display: flex;
+  }
+  .panelLang {
+    display: flex;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .header,
   .bar,

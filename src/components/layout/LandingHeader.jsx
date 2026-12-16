@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Logo } from "../common/Logo";
 import { LanguageSwitcher } from "../common/LanguageSwitcher";
+import { CloseIcon, MenuIcon } from "../common/Icons";
 import styles from "./LandingHeader.module.css";
 
 // Orden del menú = orden de las secciones en la página
@@ -21,6 +22,16 @@ export const LandingHeader = ({ showNav = true }) => {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  // Menú móvil: se cierra con Escape
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   useEffect(() => {
     let frame = 0;
@@ -53,7 +64,16 @@ export const LandingHeader = ({ showNav = true }) => {
   }, []);
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+    <header
+      className={[
+        styles.header,
+        scrolled && styles.scrolled,
+        open && styles.open,
+        showNav ? styles.withNav : styles.withoutNav,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <div className={styles.bar}>
         <Logo />
 
@@ -89,6 +109,16 @@ export const LandingHeader = ({ showNav = true }) => {
           >
             {t("landing.register")}
           </Link>
+          <button
+            type="button"
+            className={styles.toggle}
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="landing-menu"
+            aria-label={t(open ? "landing.nav.close" : "landing.nav.open")}
+          >
+            {open ? <CloseIcon /> : <MenuIcon />}
+          </button>
         </div>
 
         <span
@@ -97,6 +127,34 @@ export const LandingHeader = ({ showNav = true }) => {
           aria-hidden="true"
         />
       </div>
+
+      {open && (
+        <div id="landing-menu" className={styles.panel}>
+          {showNav && (
+            <nav aria-label={t("landing.nav.label")}>
+              {SECTIONS.map(({ id, key }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  onClick={close}
+                  aria-current={active === id ? "true" : undefined}
+                >
+                  {t(`landing.nav.${key}`)}
+                </a>
+              ))}
+            </nav>
+          )}
+          <Link to="/login" className={styles.panelLogin} onClick={close}>
+            {t("landing.login")}
+          </Link>
+          <Link to="/registro" className={styles.panelCta} onClick={close}>
+            {t("landing.register")}
+          </Link>
+          <div className={styles.panelLang}>
+            <LanguageSwitcher />
+          </div>
+        </div>
+      )}
     </header>
   );
 };

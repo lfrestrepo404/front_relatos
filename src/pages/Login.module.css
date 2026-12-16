@@ -382,3 +382,39 @@
     border-radius: 26px;
   }
 }
+
+/* ---------- Móvil y tablet: el formulario manda ----------
+   Se oculta el texto de marketing para que los campos se vean sin hacer scroll */
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: 104px 16px var(--space-6);
+  }
+
+  .hero {
+    display: none;
+  }
+
+  .cardWrap {
+    width: 100%;
+    max-width: 520px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .layout {
+    padding: 80px 12px var(--space-4);
+  }
+
+  .blob,
+  .cardIcon {
+    display: none;
+  }
+
+  .card {
+    padding: var(--space-6) 18px;
+    border-radius: 22px;
+  }
+}

@@ -244,6 +244,43 @@
   }
 }
 
+/* Menú abierto: se oscurece la página; tocar fuera lo cierra */
+@media (max-width: 1179px) {
+  .open::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(17, 21, 43, 0.4);
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 699px) {
+  .header .bar {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .bar > a:first-child {
+    zoom: 0.8;
+  }
+  .open .bar {
+    background: var(--color-surface);
+    box-shadow: none;
+  }
+  .header .panel {
+    width: 100%;
+    margin: 0;
+    padding: var(--space-2) 16px var(--space-4);
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    border-radius: 0 0 22px 22px;
+    background: var(--color-surface);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .header,
   .bar,

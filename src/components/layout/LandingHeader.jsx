@@ -65,6 +65,8 @@ export const LandingHeader = ({ showNav = true }) => {
 
   return (
     <header
+      // El fondo oscurecido es un ::before del header: un clic ahí llega con target = header
+      onClick={(event) => event.target === event.currentTarget && close()}
       className={[
         styles.header,
         scrolled && styles.scrolled,

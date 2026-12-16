@@ -34,10 +34,10 @@
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: var(--space-4);
-  max-width: 860px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -46,6 +46,7 @@
 .card {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-6);
   border-radius: var(--radius-card);
@@ -136,5 +137,12 @@
 @media (max-width: 480px) {
   .card {
     padding: var(--space-4);
+  }
+}
+
+/* Una sola columna en pantallas angostas */
+@media (max-width: 900px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
